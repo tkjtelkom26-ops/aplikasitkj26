@@ -205,7 +205,7 @@ if ($notif_query) {
 $jumlah_notif = count($notifikasi_list);
 ?>
 <!DOCTYPE html>
-<html lang="id" data-bs-theme="dark">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -215,24 +215,22 @@ $jumlah_notif = count($notifikasi_list);
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
         :root {
-            --bg-canvas: #0b0f17;
-            --bg-surface: #111827;
-            --bg-elevated: #161f30;
-            --border-subtle: #1f2937;
-            --text-primary: #f3f4f6;
-            --text-muted: #9ca3af;
-            --accent: #38bdf8;
-            --accent-warn: #f59e0b;
-            --accent-ok: #10b981;
-            --sidebar-w: 248px;
+            --bg-page: #f4f6f9;
+            --bg-card: #ffffff;
+            --bg-soft: #f8fafc;
+            --border-light: #e5e7eb;
+            --text-dark: #111827;
+            --text-sub: #6b7280;
+            --navy-header: #1e3a8a;
+            --sidebar-w: 240px;
         }
 
         body {
-            background-color: var(--bg-canvas);
-            color: var(--text-primary);
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-dark);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             font-size: 0.92rem;
-            -webkit-font-smoothing: antialiased;
+            margin: 0;
         }
 
         .mono {
@@ -240,12 +238,13 @@ $jumlah_notif = count($notifikasi_list);
             font-variant-numeric: tabular-nums;
         }
 
+        /* Sidebar Terang */
         .sidebar {
             position: fixed;
             inset: 0 auto 0 0;
             width: var(--sidebar-w);
-            background-color: var(--bg-surface);
-            border-right: 1px solid var(--border-subtle);
+            background-color: var(--bg-card);
+            border-right: 1px solid var(--border-light);
             display: flex;
             flex-direction: column;
             z-index: 1020;
@@ -253,7 +252,7 @@ $jumlah_notif = count($notifikasi_list);
 
         .brand-box {
             padding: 18px 20px;
-            border-bottom: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-light);
         }
 
         .nav-menu {
@@ -272,97 +271,107 @@ $jumlah_notif = count($notifikasi_list);
             align-items: center;
             gap: 10px;
             padding: 9px 12px;
-            border-radius: 6px;
-            color: var(--text-muted);
+            border-radius: 8px;
+            color: #4b5563;
             text-decoration: none;
             font-weight: 500;
             font-size: 0.875rem;
-            transition: background-color 0.15s ease, color 0.15s ease;
-        }
-
-        .nav-menu a i {
-            font-size: 1rem;
-            opacity: 0.85;
         }
 
         .nav-menu a:hover {
-            color: var(--text-primary);
-            background-color: var(--bg-elevated);
+            background-color: var(--bg-soft);
+            color: var(--text-dark);
         }
 
         .nav-menu a.active {
-            color: var(--text-primary);
-            background-color: rgba(56, 189, 248, 0.12);
-            border-left: 2px solid var(--accent);
-            padding-left: 10px;
+            background-color: #eff6ff;
+            color: var(--navy-header);
+            font-weight: 600;
         }
 
+        /* Area Utama */
         .main-wrap {
             margin-left: var(--sidebar-w);
-            padding: 24px 28px 40px;
-            max-width: 1440px;
+            padding: 26px 32px 44px;
+            max-width: 1400px;
         }
 
-        .panel, .glass-panel {
-            background-color: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            border-radius: 8px;
+        .card-clean {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
         }
 
-        .stat-box, .kpi-card {
-            background-color: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            border-radius: 8px;
-            padding: 16px 18px;
+        .kpi-box {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 18px 20px;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+        }
+
+        .kpi-icon {
+            font-size: 1.25rem;
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .kpi-label {
+            font-size: 0.82rem;
+            color: var(--text-sub);
+            font-weight: 500;
+        }
+
+        .kpi-num {
+            font-size: 1.65rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-top: 4px;
+            line-height: 1.2;
         }
 
         .form-control,
         .form-select {
-            background-color: var(--bg-canvas) !important;
-            border: 1px solid #283447 !important;
-            color: var(--text-primary) !important;
-            border-radius: 6px;
+            background-color: #ffffff !important;
+            color: var(--text-dark) !important;
+            border: 1px solid #d1d5db !important;
+            border-radius: 8px;
             font-size: 0.875rem;
         }
 
         .form-control:focus,
         .form-select:focus {
-            border-color: var(--accent) !important;
-            box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.15) !important;
+            border-color: var(--navy-header) !important;
+            box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.12) !important;
         }
 
-        .table {
-            --bs-table-bg: transparent;
-            --bs-table-hover-bg: rgba(255, 255, 255, 0.025);
-            --bs-table-border-color: var(--border-subtle);
-            margin-bottom: 0;
-        }
-
-        .table thead th {
-            font-size: 0.72rem;
+        .table-navy thead th {
+            background-color: var(--navy-header) !important;
+            color: #ffffff !important;
             font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-            color: var(--text-muted);
-            border-bottom-width: 1px;
-            padding: 10px 12px;
+            font-size: 0.82rem;
+            border: none;
+            padding: 11px 14px;
         }
 
-        .table tbody td {
-            padding: 11px 12px;
+        .table-navy tbody td {
+            padding: 11px 14px;
             vertical-align: middle;
+            border-color: var(--border-light);
+            color: var(--text-dark);
         }
 
         .notif-menu {
             width: 350px;
-            background-color: var(--bg-elevated);
-            border: 1px solid #283447;
-            border-radius: 8px;
+            background-color: #ffffff;
+            border: 1px solid var(--border-light);
+            border-radius: 10px;
             padding: 12px;
         }
 
         .notif-row + .notif-row {
-            border-top: 1px solid var(--border-subtle);
+            border-top: 1px solid var(--border-light);
         }
 
         @media (max-width: 991.98px) {
@@ -400,49 +409,48 @@ $jumlah_notif = count($notifikasi_list);
 </aside>
 
 <main class="main-wrap">
-    <div class="glass-panel p-4 mb-4 d-flex justify-content-between align-items-center">
+<div class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-4">
         <div>
-            <h4 class="fw-bold mb-1 text-white">Command Center Pelaporan 2 Arah</h4>
-            <p class="text-secondary small mb-0">Alur pelaporan siswa & penyelesaian tindak lanjut oleh toolman / admin</p>
-</div>
+            <h2 class="fw-bold mb-1" style="color: var(--text-dark); font-size: 1.75rem;">Dashboard</h2>
+            <p class="mb-0" style="color: var(--text-sub); font-size: 0.9rem;">Selamat datang di Warehouse Management System TKJ</p>
+        </div>
         <div class="d-flex align-items-center gap-2">
             <div class="dropdown">
-                <button class="btn btn-sm btn-outline-info mono position-relative" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                    <i class="bi bi-bell-fill me-1"></i> Notif Masuk/Keluar
+                <button class="btn btn-sm bg-white border text-dark fw-medium shadow-sm" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="bi bi-bell me-1"></i> Notif Masuk / Keluar
                     <?php if ($jumlah_notif > 0): ?>
-                        <span class="badge rounded-pill bg-danger ms-1"><?php echo $jumlah_notif; ?></span>
+                        <span class="badge rounded-pill bg-primary ms-1"><?php echo $jumlah_notif; ?></span>
                     <?php endif; ?>
                 </button>
-                <div class="dropdown-menu dropdown-menu-end p-3 shadow-lg" style="width: 360px; background: #0d1323; border: 1px solid rgba(56,189,248,0.3);">
-                    <div class="d-flex justify-content-between align-items-center mb-2 pb-2 border-bottom border-secondary border-opacity-25">
-                        <span class="mono small fw-bold text-info">NOTIFIKASI ARUS BARANG</span>
-                        <a href="riwayat.php" class="small text-decoration-none text-info">Lihat Semua</a>
+                <div class="dropdown-menu dropdown-menu-end notif-menu shadow">
+                    <div class="d-flex justify-content-between align-items-center pb-2 mb-1" style="border-bottom: 1px solid var(--border-light);">
+                        <span class="small fw-semibold text-dark">Arus Barang Terbaru</span>
+                        <a href="riwayat.php" class="small text-decoration-none fw-medium" style="color: var(--navy-header);">Lihat Semua</a>
                     </div>
                     <?php if ($jumlah_notif > 0): ?>
                         <?php foreach ($notifikasi_list as $nt): ?>
-                            <div class="py-2 border-bottom border-secondary border-opacity-25">
+                            <?php $is_masuk = (strpos($nt['aksi'], 'MASUK') !== false || strpos($nt['aksi'], 'KEMBALI') !== false); ?>
+                            <div class="notif-row py-2">
                                 <div class="d-flex justify-content-between align-items-center">
-                                    <span class="badge <?php echo strpos($nt['aksi'], 'MASUK') !== false || strpos($nt['aksi'], 'KEMBALI') !== false ? 'bg-success text-dark' : 'bg-warning text-dark'; ?> mono" style="font-size: 0.68rem;">
+                                    <span class="badge <?php echo $is_masuk ? 'bg-success-subtle text-success' : 'bg-warning-subtle text-warning-emphasis'; ?>">
                                         <?php echo htmlspecialchars($nt['aksi']); ?>
                                     </span>
-                                    <small class="mono text-secondary" style="font-size: 0.7rem;"><?php echo htmlspecialchars($nt['created_at']); ?></small>
+                                    <small class="text-muted mono" style="font-size: 0.72rem;"><?php echo htmlspecialchars($nt['created_at']); ?></small>
                                 </div>
-                                <div class="small text-light mt-1"><?php echo htmlspecialchars($nt['detail']); ?></div>
-                                <div class="mono text-secondary mt-1" style="font-size: 0.72rem;">
-                                    Oleh: <?php echo htmlspecialchars($nt['pelapor']); ?> (<?php echo htmlspecialchars($nt['kelas']); ?>)
-                                </div>
+                                <div class="small text-dark mt-1"><?php echo htmlspecialchars($nt['detail']); ?></div>
+                                <div class="small text-muted mt-1">Oleh: <?php echo htmlspecialchars($nt['pelapor']); ?> (<?php echo htmlspecialchars($nt['kelas']); ?>)</div>
                             </div>
                         <?php endforeach; ?>
                     <?php else: ?>
-                        <div class="text-secondary small py-3 text-center">Belum ada notifikasi barang masuk atau keluar.</div>
+                        <div class="text-muted small py-3 text-center">Belum ada notifikasi barang masuk atau keluar.</div>
                     <?php endif; ?>
                 </div>
             </div>
-            <span class="badge bg-info bg-opacity-10 text-info border border-info border-opacity-25 mono px-3 py-2">
-                <?php echo strtoupper(htmlspecialchars($current_role)); ?> MODE
+            <span class="bg-white border rounded-pill px-3 py-1 fw-medium shadow-sm" style="color: #374151; font-size: 0.85rem;">
+                <?php echo ($current_role === 'admin') ? 'Administrator' : 'Siswa'; ?>
             </span>
-        </div>    </div>
-
+        </div>
+    </div>
     <?php if (isset($_GET['status'])): ?>
         <div class="alert alert-info alert-dismissible fade show border-0 mb-4" style="background: rgba(56,189,248,0.15); color: #38bdf8;" role="alert">
             <strong>[SYSTEM LOG]:</strong>
@@ -457,10 +465,10 @@ $jumlah_notif = count($notifikasi_list);
     <?php endif; ?>
 
     <div class="row g-3 mb-4">
-        <div class="col-sm-6 col-xl-3"><div class="kpi-card"><div class="text-secondary small text-uppercase">Total Jenis SKU</div><h2 class="fw-bold mono text-white mb-0"><?php echo $stats['total_jenis']; ?></h2></div></div>
-        <div class="col-sm-6 col-xl-3"><div class="kpi-card"><div class="text-secondary small text-uppercase">Stok Tersedia</div><h2 class="fw-bold mono text-info mb-0"><?php echo $stats['total_stok']; ?></h2></div></div>
-        <div class="col-sm-6 col-xl-3"><div class="kpi-card"><div class="text-secondary small text-uppercase">Unit Rusak / Keluar</div><h2 class="fw-bold mono text-warning mb-0"><?php echo $stats['total_rusak']; ?></h2></div></div>
-        <div class="col-sm-6 col-xl-3"><div class="kpi-card"><div class="text-secondary small text-uppercase">Perlu Tindakan</div><h2 class="fw-bold mono text-danger mb-0"><?php echo $stats['perlu_tindakan']; ?></h2></div></div>
+        <div class="col-sm-6 col-xl-3"><div class="kpi-box"><div class="text-secondary small text-uppercase">Total Jenis SKU</div><h2 class="fw-bold mono text-white mb-0"><?php echo $stats['total_jenis']; ?></h2></div></div>
+        <div class="col-sm-6 col-xl-3"><div class="kpi-box"><div class="text-secondary small text-uppercase">Stok Tersedia</div><h2 class="fw-bold mono text-info mb-0"><?php echo $stats['total_stok']; ?></h2></div></div>
+        <div class="col-sm-6 col-xl-3"><div class="kpi-box"><div class="text-secondary small text-uppercase">Unit Rusak / Keluar</div><h2 class="fw-bold mono text-warning mb-0"><?php echo $stats['total_rusak']; ?></h2></div></div>
+        <div class="col-sm-6 col-xl-3"><div class="kpi-box"><div class="text-secondary small text-uppercase">Perlu Tindakan</div><h2 class="fw-bold mono text-danger mb-0"><?php echo $stats['perlu_tindakan']; ?></h2></div></div>
     </div>
 
     <div class="row g-4 mb-4">

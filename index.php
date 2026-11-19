@@ -190,8 +190,19 @@ if (!empty($params)) {
     $result = $conn->query($sql);
 }
 
+
 $daftar_barang_select = $conn->query("SELECT id, kode_barang, nama_barang, stok FROM barang WHERE stok > 0 ORDER BY nama_barang ASC");
 $daftar_users = ($current_role === 'admin') ? $conn->query("SELECT username, nama_lengkap, kelas, role, status_akun FROM users ORDER BY id DESC") : null;
+$notif_query = $conn->query("SELECT id, aksi, detail, pelapor, kelas, created_at FROM riwayat_log 
+    WHERE aksi IN ('BARANG MASUK', 'LAPOR RUSAK/KELUAR', 'PINJAM ALAT LAB', 'KEMBALI ALAT LAB') 
+    ORDER BY id DESC LIMIT 5");
+$notifikasi_list = [];
+if ($notif_query) {
+    while ($n = $notif_query->fetch_assoc()) {
+        $notifikasi_list[] = $n;
+    }
+}
+$jumlah_notif = count($notifikasi_list);
 ?>
 <!DOCTYPE html>
 <html lang="id" data-bs-theme="dark">
@@ -247,11 +258,44 @@ $daftar_users = ($current_role === 'admin') ? $conn->query("SELECT username, nam
         <div>
             <h4 class="fw-bold mb-1 text-white">Command Center Pelaporan 2 Arah</h4>
             <p class="text-secondary small mb-0">Alur pelaporan siswa & penyelesaian tindak lanjut oleh toolman / admin</p>
-        </div>
-        <span class="badge bg-info bg-opacity-10 text-info border border-info border-opacity-25 mono px-3 py-2">
-            <?php echo strtoupper(htmlspecialchars($current_role)); ?> MODE
-        </span>
-    </div>
+</div>
+        <div class="d-flex align-items-center gap-2">
+            <div class="dropdown">
+                <button class="btn btn-sm btn-outline-info mono position-relative" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="bi bi-bell-fill me-1"></i> Notif Masuk/Keluar
+                    <?php if ($jumlah_notif > 0): ?>
+                        <span class="badge rounded-pill bg-danger ms-1"><?php echo $jumlah_notif; ?></span>
+                    <?php endif; ?>
+                </button>
+                <div class="dropdown-menu dropdown-menu-end p-3 shadow-lg" style="width: 360px; background: #0d1323; border: 1px solid rgba(56,189,248,0.3);">
+                    <div class="d-flex justify-content-between align-items-center mb-2 pb-2 border-bottom border-secondary border-opacity-25">
+                        <span class="mono small fw-bold text-info">NOTIFIKASI ARUS BARANG</span>
+                        <a href="riwayat.php" class="small text-decoration-none text-info">Lihat Semua</a>
+                    </div>
+                    <?php if ($jumlah_notif > 0): ?>
+                        <?php foreach ($notifikasi_list as $nt): ?>
+                            <div class="py-2 border-bottom border-secondary border-opacity-25">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="badge <?php echo strpos($nt['aksi'], 'MASUK') !== false || strpos($nt['aksi'], 'KEMBALI') !== false ? 'bg-success text-dark' : 'bg-warning text-dark'; ?> mono" style="font-size: 0.68rem;">
+                                        <?php echo htmlspecialchars($nt['aksi']); ?>
+                                    </span>
+                                    <small class="mono text-secondary" style="font-size: 0.7rem;"><?php echo htmlspecialchars($nt['created_at']); ?></small>
+                                </div>
+                                <div class="small text-light mt-1"><?php echo htmlspecialchars($nt['detail']); ?></div>
+                                <div class="mono text-secondary mt-1" style="font-size: 0.72rem;">
+                                    Oleh: <?php echo htmlspecialchars($nt['pelapor']); ?> (<?php echo htmlspecialchars($nt['kelas']); ?>)
+                                </div>
+                            </div>
+                        <?php endforeach; ?>
+                    <?php else: ?>
+                        <div class="text-secondary small py-3 text-center">Belum ada notifikasi barang masuk atau keluar.</div>
+                    <?php endif; ?>
+                </div>
+            </div>
+            <span class="badge bg-info bg-opacity-10 text-info border border-info border-opacity-25 mono px-3 py-2">
+                <?php echo strtoupper(htmlspecialchars($current_role)); ?> MODE
+            </span>
+        </div>    </div>
 
     <?php if (isset($_GET['status'])): ?>
         <div class="alert alert-info alert-dismissible fade show border-0 mb-4" style="background: rgba(56,189,248,0.15); color: #38bdf8;" role="alert">

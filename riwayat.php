@@ -29,7 +29,7 @@ $logs = $conn->query("SELECT * FROM riwayat_log ORDER BY id DESC LIMIT 100");
 <div class="container-fluid" style="max-width: 1150px;">
     <div class="card-box p-4 mb-4 d-flex justify-content-between align-items-center">
         <div>
-            <h4 class="fw-bold mb-1 text-white">Riwayat & Log Detail Aktivitas</h4>
+            <h4 class="fw-bold mb-1" style="color: #111827;">Riwayat & Log Detail Aktivitas</h4>
             <p class="text-secondary small mb-0">Jejak audit pelaporan siswa & tindak lanjut toolman / admin</p>
         </div>
         <a href="index.php" class="btn btn-sm btn-info fw-bold text-dark"><i class="bi bi-arrow-left me-1"></i>Kembali ke Command Center</a>

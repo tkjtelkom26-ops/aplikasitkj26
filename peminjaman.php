@@ -98,7 +98,7 @@ $list_stok = $conn->query("SELECT id, kode_barang, nama_barang, stok FROM barang
 $daftar_pinjam = $conn->query("SELECT * FROM peminjaman_lab ORDER BY id DESC LIMIT 100");
 ?>
 <!DOCTYPE html>
-<html lang="id" data-bs-theme="dark">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <title>Modul Peminjaman Lab // WMS TKJ</title>
@@ -108,14 +108,14 @@ $daftar_pinjam = $conn->query("SELECT * FROM peminjaman_lab ORDER BY id DESC LIM
         body { background: #060913; color: #e2e8f0; }
         .mono { font-family: monospace; }
         .card-box { background: #11192e; border: 1px solid rgba(56,189,248,0.2); border-radius: 16px; }
-        .form-control, .form-select { background: #080d1a !important; color: #f8fafc !important; border-color: rgba(148,163,184,0.25) !important; }
+.form-control, .form-select { background-color: #ffffff !important; color: #111827 !important; border-color: #d1d5db !important; }
     </style>
 </head>
 <body class="p-4">
 <div class="container-fluid" style="max-width: 1180px;">
     <div class="card-box p-4 mb-4 d-flex justify-content-between align-items-center">
         <div>
-            <h4 class="fw-bold mb-1 text-white">Modul Peminjaman & Pengembalian Lab</h4>
+      <h4 class="fw-bold mb-1" style="color: #111827;">Modul Peminjaman & Pengembalian Lab</h4>
             <p class="text-secondary small mb-0">Siswa mengajukan peminjaman & toolman/admin memverifikasi pengembalian alat</p>
         </div>
         <div class="d-flex gap-2">

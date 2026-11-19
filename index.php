@@ -451,6 +451,132 @@ $jumlah_notif = count($notifikasi_list);
         table tbody tr:hover td {
             background-color: #eff6ff !important;
         }
+/* Gaya Dashboard Terang Modern (Ala Referensi Panel Admin) */
+        .sidebar {
+            background: linear-gradient(180deg, #1d4ed8 0%, #1e40af 100%) !important;
+            border-right: none !important;
+            color: #ffffff !important;
+            box-shadow: 4px 0 18px rgba(15, 23, 42, 0.08) !important;
+        }
+
+        .sidebar .brand-box {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.16) !important;
+        }
+
+        .sidebar .brand-box div,
+        .sidebar .brand-box small,
+        .sidebar .brand-box span {
+            color: #ffffff !important;
+        }
+
+        .sidebar .nav-menu a {
+            color: rgba(255, 255, 255, 0.92) !important;
+            border-radius: 10px !important;
+            font-weight: 500 !important;
+            transition: all 0.15s ease !important;
+        }
+
+        .sidebar .nav-menu a:hover {
+            background-color: rgba(255, 255, 255, 0.14) !important;
+            color: #ffffff !important;
+        }
+
+        .sidebar .nav-menu a.active {
+            background-color: #ffffff !important;
+            color: #1d4ed8 !important;
+            font-weight: 700 !important;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14) !important;
+        }
+
+        .sidebar .nav-menu a.active i {
+            color: #1d4ed8 !important;
+        }
+
+        /* Kartu KPI & Panel Utama */
+        .kpi-box {
+            background-color: #ffffff !important;
+            border: 1px solid #dbe3ee !important;
+            border-radius: 12px !important;
+            padding: 18px 20px !important;
+            box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04) !important;
+            transition: transform 0.15s ease, box-shadow 0.15s ease !important;
+        }
+
+        .kpi-box:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(29, 78, 216, 0.09) !important;
+        }
+
+        .kpi-box .fw-bold,
+        .kpi-box h2,
+        .kpi-box h3 {
+            font-size: 1.85rem !important;
+            font-weight: 800 !important;
+            letter-spacing: -0.03em !important;
+            color: #0f172a !important;
+        }
+
+        .card,
+        .table-responsive,
+        .box-form {
+            background-color: #ffffff !important;
+            border: 1px solid #dbe3ee !important;
+            border-radius: 12px !important;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04) !important;
+        }
+
+        /* Form Input & Select */
+        .form-control,
+        .form-select {
+            background-color: #f8fafc !important;
+            border: 1px solid #cbd5e1 !important;
+            border-radius: 8px !important;
+            padding: 9px 12px !important;
+            color: #0f172a !important;
+            font-weight: 500 !important;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            background-color: #ffffff !important;
+            border-color: #1d4ed8 !important;
+            box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15) !important;
+        }
+
+        /* Tombol */
+        .btn {
+            border-radius: 8px !important;
+            font-weight: 600 !important;
+            transition: transform 0.12s ease, box-shadow 0.15s ease !important;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12) !important;
+        }
+
+        /* Header & Baris Tabel */
+        table thead th {
+            background-color: #f1f5f9 !important;
+            color: #1e293b !important;
+            font-size: 0.75rem !important;
+            font-weight: 700 !important;
+            letter-spacing: 0.04em !important;
+            text-transform: uppercase !important;
+            border-top: 1px solid #e2e8f0 !important;
+            border-bottom: 1px solid #cbd5e1 !important;
+            padding: 12px 14px !important;
+        }
+
+        table tbody td {
+            border-color: #e2e8f0 !important;
+            vertical-align: middle !important;
+            padding: 11px 14px !important;
+        }
+
+        table tbody tr:hover td {
+            background-color: #f8fafc !important;
+        }
     </style>
 </head>
 <body>

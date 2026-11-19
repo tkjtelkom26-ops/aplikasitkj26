@@ -49,7 +49,64 @@ if (isset($_POST['login'])) {
         .form-control:focus { border-color: #38bdf8 !important; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2) !important; }
         .btn-cyber { background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%); color: #040812; font-weight: 700; border: none; }
         .btn-cyber:hover { filter: brightness(1.1); color: #040812; }
-    </style>
+/* === Modern Clean UI Override (Login) === */
+        body {
+            background-color: #f4f6f9 !important;
+            color: #1e293b !important;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+        }
+
+        .card,
+        .card-box,
+        .box,
+        .panel,
+        .login-box,
+        form {
+            background-color: #ffffff !important;
+            color: #1e293b !important;
+            border: 1px solid #e2e8f0 !important;
+            border-radius: 12px !important;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06) !important;
+        }
+
+        h1, h2, h3, h4, h5, h6,
+        label,
+        .form-label {
+            color: #0f172a !important;
+            font-weight: 700 !important;
+        }
+
+        .form-control,
+        .form-select,
+        input,
+        select,
+        textarea {
+            background-color: #f8fafc !important;
+            color: #0f172a !important;
+            border: 1px solid #cbd5e1 !important;
+            border-radius: 8px !important;
+            padding: 10px 12px !important;
+        }
+
+        .form-control:focus,
+        .form-select:focus,
+        input:focus,
+        select:focus,
+        textarea:focus {
+            background-color: #ffffff !important;
+            border-color: #0d6efd !important;
+            box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.14) !important;
+        }
+
+        .btn,
+        button[type="submit"] {
+            background-color: #0d6efd !important;
+            border-color: #0d6efd !important;
+            color: #ffffff !important;
+            border-radius: 8px !important;
+            font-weight: 600 !important;
+        }    
+</style>
 </head>
 <body>
 <div class="login-card">

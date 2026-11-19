@@ -59,6 +59,61 @@ if (isset($_POST['update_barang'])) {
         .mono { font-family: monospace; }
         .card-box { background: #11192e; border: 1px solid rgba(56,189,248,0.2); border-radius: 16px; max-width: 640px; margin: 40px auto; }
         .form-control, .form-select { background: #080d1a !important; color: #f8fafc !important; border-color: rgba(148,163,184,0.25) !important; }
+/* === Modern Clean UI Override (Edit) === */
+        body {
+            background-color: #f4f6f9 !important;
+            color: #1e293b !important;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+        }
+
+        .card,
+        .card-box,
+        .box,
+        .panel,
+        .table-responsive,
+        form {
+            background-color: #ffffff !important;
+            color: #1e293b !important;
+            border: 1px solid #e2e8f0 !important;
+            border-radius: 12px !important;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05) !important;
+        }
+
+        h1, h2, h3, h4, h5, h6,
+        label,
+        .form-label {
+            color: #0f172a !important;
+            font-weight: 700 !important;
+        }
+
+        .form-control,
+        .form-select,
+        input,
+        select,
+        textarea {
+            background-color: #f8fafc !important;
+            color: #0f172a !important;
+            border: 1px solid #cbd5e1 !important;
+            border-radius: 8px !important;
+            padding: 9px 12px !important;
+        }
+
+        .form-control:focus,
+        .form-select:focus,
+        input:focus,
+        select:focus,
+        textarea:focus {
+            background-color: #ffffff !important;
+            border-color: #0d6efd !important;
+            box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.14) !important;
+        }
+
+        .btn,
+        button,
+        a.btn {
+            border-radius: 8px !important;
+            font-weight: 600 !important;
+        }
     </style>
 </head>
 <body class="p-3">

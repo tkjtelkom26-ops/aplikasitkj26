@@ -23,7 +23,72 @@ $logs = $conn->query("SELECT * FROM riwayat_log ORDER BY id DESC LIMIT 100");
         body { background: #060913; color: #e2e8f0; }
         .mono { font-family: monospace; }
         .card-box { background: #11192e; border: 1px solid rgba(56,189,248,0.2); border-radius: 16px; }
-    </style>
+/* === Tema Terang Modern (Peminjaman Lab) === */
+        body,
+        .main-content,
+        .content-wrapper,
+        .container,
+        .container-fluid {
+            background-color: #f4f6f9 !important;
+            color: #1e293b !important;
+        }
+
+        .card,
+        .box,
+        .panel,
+        .table-responsive,
+        form {
+            background-color: #ffffff !important;
+            color: #1e293b !important;
+            border: 1px solid #e2e8f0 !important;
+            border-radius: 12px !important;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05) !important;
+        }
+
+        h1, h2, h3, h4, h5, h6,
+        label,
+        .form-label {
+            color: #0f172a !important;
+        }
+
+        .form-control,
+        .form-select,
+        input,
+        select,
+        textarea {
+            background-color: #ffffff !important;
+            color: #0f172a !important;
+            border: 1px solid #cbd5e1 !important;
+            border-radius: 8px !important;
+        }
+
+        .btn-primary,
+        .btn-info,
+        button[type="submit"] {
+            background-color: #0d6efd !important;
+            border-color: #0d6efd !important;
+            color: #ffffff !important;
+            border-radius: 8px !important;
+            font-weight: 600 !important;
+        }
+
+        table {
+            background-color: #ffffff !important;
+            color: #1e293b !important;
+        }
+
+        table thead th {
+            background-color: #f1f5f9 !important;
+            color: #1e293b !important;
+            border-bottom: 1px solid #cbd5e1 !important;
+        }
+
+        table tbody td {
+            background-color: #ffffff !important;
+            color: #1e293b !important;
+            border-color: #e2e8f0 !important;
+        }    
+</style>
 </head>
 <body class="p-4">
 <div class="container-fluid" style="max-width: 1150px;">

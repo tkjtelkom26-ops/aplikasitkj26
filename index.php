@@ -577,6 +577,107 @@ $jumlah_notif = count($notifikasi_list);
         table tbody tr:hover td {
             background-color: #f8fafc !important;
         }
+/* Penyempurnaan Detail Ala Referensi Panel Admin */
+        .sidebar {
+            background: linear-gradient(180deg, #0d6efd 0%, #1d4ed8 100%) !important;
+            border-right: none !important;
+            box-shadow: 4px 0 20px rgba(13, 110, 253, 0.14) !important;
+        }
+
+        .sidebar .nav-menu a {
+            padding: 10px 14px !important;
+            margin-bottom: 4px !important;
+            border-radius: 10px !important;
+            font-size: 0.9rem !important;
+        }
+
+        .sidebar .nav-menu a.active {
+            background-color: #ffffff !important;
+            color: #0d6efd !important;
+            font-weight: 700 !important;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16) !important;
+        }
+
+        .sidebar .nav-menu a.active i {
+            color: #0d6efd !important;
+        }
+
+        /* Kartu KPI & Kotak Informasi */
+        .kpi-box {
+            border: 1px solid #e2e8f0 !important;
+            border-radius: 12px !important;
+            padding: 18px 20px !important;
+            background: #ffffff !important;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04) !important;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease !important;
+        }
+
+        .kpi-box:hover {
+            transform: translateY(-2px) !important;
+            border-color: #93c5fd !important;
+            box-shadow: 0 8px 20px rgba(13, 110, 253, 0.1) !important;
+        }
+
+        /* Kartu Form, Tabel & Panel */
+        .card,
+        .table-responsive,
+        .box-form {
+            border: 1px solid #e2e8f0 !important;
+            border-radius: 12px !important;
+            background: #ffffff !important;
+            box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04) !important;
+        }
+
+        /* Input & Dropdown */
+        .form-control,
+        .form-select {
+            border: 1px solid #cbd5e1 !important;
+            border-radius: 8px !important;
+            padding: 9px 12px !important;
+            background-color: #ffffff !important;
+            color: #0f172a !important;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #0d6efd !important;
+            box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15) !important;
+        }
+
+        /* Tombol */
+        .btn {
+            border-radius: 8px !important;
+            font-weight: 600 !important;
+            transition: transform 0.12s ease, box-shadow 0.15s ease !important;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px) !important;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12) !important;
+        }
+
+        /* Tabel Rapi & Tegas */
+        table thead th {
+            background-color: #f1f5f9 !important;
+            color: #1e293b !important;
+            font-size: 0.74rem !important;
+            font-weight: 700 !important;
+            text-transform: uppercase !important;
+            letter-spacing: 0.04em !important;
+            border-top: 1px solid #e2e8f0 !important;
+            border-bottom: 1px solid #cbd5e1 !important;
+            padding: 12px 14px !important;
+        }
+
+        table tbody td {
+            border-color: #e2e8f0 !important;
+            padding: 12px 14px !important;
+            vertical-align: middle !important;
+        }
+
+        table tbody tr:hover td {
+            background-color: #f8fafc !important;
+        }
     </style>
 </head>
 <body>

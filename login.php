@@ -41,6 +41,58 @@ if (isset($_POST['login'])) {
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+/* === Perapihan Tampilan Login Terang Modern === */
+        html, body {
+            background-color: #f4f6f9 !important;
+            color: #1e293b !important;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+        }
+
+        .card,
+        .card-box,
+        .login-card,
+        .login-box,
+        .box,
+        form {
+            background-color: #ffffff !important;
+            color: #1e293b !important;
+            border: 1px solid #e2e8f0 !important;
+            border-radius: 14px !important;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
+        }
+
+        h1, h2, h3, h4, h5, h6,
+        label,
+        .form-label {
+            color: #0f172a !important;
+        }
+
+        .text-muted,
+        .text-secondary,
+        small {
+            color: #64748b !important;
+        }
+
+        .form-control,
+        .form-select,
+        input,
+        select,
+        textarea {
+            background-color: #f8fafc !important;
+            color: #0f172a !important;
+            border: 1px solid #cbd5e1 !important;
+            border-radius: 8px !important;
+        }
+
+        button[type="submit"],
+        .btn-primary,
+        .btn-info {
+            background-color: #0d6efd !important;
+            border-color: #0d6efd !important;
+            color: #ffffff !important;
+            border-radius: 8px !important;
+            font-weight: 700 !important;
+        }
     <style>
         body { background-color: #060913; color: #e2e8f0; font-family: 'Plus Jakarta Sans', sans-serif; height: 100vh; display: flex; align-items: center; justify-content: center; }
         .mono { font-family: 'JetBrains Mono', monospace; }

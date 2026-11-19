@@ -394,6 +394,63 @@ $jumlah_notif = count($notifikasi_list);
                 padding: 18px;
             }
         }
+/* Tampilan modern yang langsung terlihat tanpa mengubah layout */
+        .kpi-box {
+            background-color: #ffffff !important;
+            border: 1px solid #cbd5e1 !important;
+            border-top: 4px solid #1e3a8a !important;
+            border-radius: 12px !important;
+            padding: 18px 20px !important;
+            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06) !important;
+        }
+
+        .kpi-box .fw-bold,
+        .kpi-box h2,
+        .kpi-box h3 {
+            font-size: 1.95rem !important;
+            font-weight: 800 !important;
+            letter-spacing: -0.03em !important;
+        }
+
+        .form-control,
+        .form-select {
+            background-color: #f1f5f9 !important;
+            border: 1px solid #94a3b8 !important;
+            border-radius: 8px !important;
+            color: #0f172a !important;
+            font-weight: 500 !important;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            background-color: #ffffff !important;
+            border-color: #1e3a8a !important;
+            box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.18) !important;
+        }
+
+        .btn {
+            border-radius: 8px !important;
+            font-weight: 700 !important;
+        }
+
+        table thead th {
+            background-color: #e2e8f0 !important;
+            color: #0f172a !important;
+            font-weight: 800 !important;
+            font-size: 0.76rem !important;
+            text-transform: uppercase !important;
+            letter-spacing: 0.04em !important;
+            border-bottom: 2px solid #1e3a8a !important;
+            padding: 12px 14px !important;
+        }
+
+        table tbody tr:nth-child(even) td {
+            background-color: #f8fafc !important;
+        }
+
+        table tbody tr:hover td {
+            background-color: #eff6ff !important;
+        }
     </style>
 </head>
 <body>

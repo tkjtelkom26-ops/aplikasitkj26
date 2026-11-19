@@ -678,6 +678,150 @@ $jumlah_notif = count($notifikasi_list);
         table tbody tr:hover td {
             background-color: #f8fafc !important;
         }
+/* === Samakan Nuansa Visual Persis Seperti Referensi (Tanpa Ubah Layout/Fitur) === */
+        body {
+            background-color: #f4f6f9 !important;
+            color: #1e293b !important;
+        }
+
+        /* Sidebar Biru Terang Penuh + Menu Aktif Kartu Putih */
+        .sidebar {
+            background: linear-gradient(180deg, #0d6efd 0%, #0b5ed7 100%) !important;
+            border-right: none !important;
+            color: #ffffff !important;
+            box-shadow: 2px 0 12px rgba(13, 110, 253, 0.12) !important;
+        }
+
+        .sidebar .brand-box {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.18) !important;
+            padding-bottom: 14px !important;
+        }
+
+        .sidebar .brand-box div,
+        .sidebar .brand-box small,
+        .sidebar .brand-box span {
+            color: #ffffff !important;
+        }
+
+        .sidebar .nav-menu a {
+            color: rgba(255, 255, 255, 0.95) !important;
+            border-radius: 8px !important;
+            padding: 10px 14px !important;
+            margin-bottom: 4px !important;
+            font-weight: 500 !important;
+            transition: all 0.15s ease !important;
+        }
+
+        .sidebar .nav-menu a:hover {
+            background-color: rgba(255, 255, 255, 0.16) !important;
+            color: #ffffff !important;
+        }
+
+        .sidebar .nav-menu a.active {
+            background-color: #ffffff !important;
+            color: #0d6efd !important;
+            font-weight: 700 !important;
+            box-shadow: 0 3px 10px rgba(15, 23, 42, 0.12) !important;
+        }
+
+        .sidebar .nav-menu a.active i {
+            color: #0d6efd !important;
+        }
+
+        /* Kartu Profil Bawah Sidebar Jadi Putih Bersih Seperti Referensi */
+        .sidebar > div[class*="rounded"] {
+            background-color: #ffffff !important;
+            border: 1px solid rgba(255, 255, 255, 0.65) !important;
+            border-radius: 10px !important;
+            color: #1e293b !important;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14) !important;
+        }
+
+        .sidebar > div[class*="rounded"] div,
+        .sidebar > div[class*="rounded"] span {
+            color: #1e293b !important;
+        }
+
+        /* Kartu KPI Putih dengan Garis Aksen Atas Berwarna */
+        .kpi-box {
+            background-color: #ffffff !important;
+            border: 1px solid #e2e8f0 !important;
+            border-top: 3px solid #0d6efd !important;
+            border-radius: 10px !important;
+            padding: 16px 20px !important;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+        }
+
+        .kpi-box:nth-child(2) {
+            border-top-color: #198754 !important;
+        }
+
+        .kpi-box:nth-child(3) {
+            border-top-color: #f59e0b !important;
+        }
+
+        .kpi-box:nth-child(4) {
+            border-top-color: #0ea5e9 !important;
+        }
+
+        .kpi-box .fw-bold,
+        .kpi-box h2,
+        .kpi-box h3 {
+            font-size: 1.85rem !important;
+            font-weight: 800 !important;
+            color: #0f172a !important;
+        }
+
+        /* Panel / Kartu / Tabel */
+        .card,
+        .table-responsive,
+        .box-form {
+            background-color: #ffffff !important;
+            border: 1px solid #e2e8f0 !important;
+            border-radius: 10px !important;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+        }
+
+        /* Input & Select */
+        .form-control,
+        .form-select {
+            background-color: #ffffff !important;
+            border: 1px solid #cbd5e1 !important;
+            border-radius: 8px !important;
+            color: #0f172a !important;
+            padding: 9px 12px !important;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #0d6efd !important;
+            box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.14) !important;
+        }
+
+        /* Tombol */
+        .btn {
+            border-radius: 8px !important;
+            font-weight: 600 !important;
+        }
+
+        /* Header Tabel Abu-Abu Terang Seperti Referensi */
+        table thead th {
+            background-color: #f1f5f9 !important;
+            color: #1e293b !important;
+            font-size: 0.74rem !important;
+            font-weight: 700 !important;
+            text-transform: uppercase !important;
+            letter-spacing: 0.04em !important;
+            border-top: 1px solid #e2e8f0 !important;
+            border-bottom: 1px solid #cbd5e1 !important;
+            padding: 11px 14px !important;
+        }
+
+        table tbody td {
+            border-color: #e2e8f0 !important;
+            padding: 11px 14px !important;
+            vertical-align: middle !important;
+        }
     </style>
 </head>
 <body>

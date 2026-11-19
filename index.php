@@ -230,6 +230,7 @@ $daftar_users = ($current_role === 'admin') ? $conn->query("SELECT username, nam
     <ul class="nav-menu">
         <li><a href="index.php" class="active"><i class="bi bi-grid-1x2-fill"></i> Command Center</a></li>
         <li><a href="riwayat.php"><i class="bi bi-clock-history"></i> Riwayat & Log Detail</a></li>
+<li><a href="peminjaman.php"><i class="bi bi-arrow-left-right"></i> Peminjaman Lab</a></li>
         <li><a href="index.php?filter=perlu_tindakan"><i class="bi bi-exclamation-octagon"></i> Perlu Tindakan</a></li>
         <li><a href="index.php?filter=selesai"><i class="bi bi-check2-circle"></i> Selesai Ditangani</a></li>
         <li><a href="logout.php" class="text-danger"><i class="bi bi-box-arrow-right text-danger"></i> Logout</a></li>

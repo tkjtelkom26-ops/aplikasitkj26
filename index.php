@@ -213,23 +213,169 @@ $jumlah_notif = count($notifikasi_list);
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root { --sidebar-w: 265px; --bg-main: #060913; --bg-panel: #0d1323; --bg-card: #11192e; --border-neon: rgba(56, 189, 248, 0.2); --accent-cyan: #38bdf8; }
-        body { background-color: var(--bg-main); color: #e2e8f0; font-family: 'Plus Jakarta Sans', sans-serif; min-height: 100vh; }
-        .mono { font-family: 'JetBrains Mono', monospace; }
-        .sidebar { position: fixed; top: 0; left: 0; width: var(--sidebar-w); height: 100vh; background: var(--bg-panel); border-right: 1px solid var(--border-neon); z-index: 1000; display: flex; flex-direction: column; }
-        .brand-box { padding: 22px; border-bottom: 1px solid var(--border-neon); }
-        .nav-menu { padding: 18px 12px; list-style: none; margin: 0; flex-grow: 1; }
-        .nav-menu a { display: flex; align-items: center; padding: 11px 14px; color: #94a3b8; text-decoration: none; border-radius: 10px; margin-bottom: 6px; font-weight: 500; }
-        .nav-menu a:hover, .nav-menu a.active { color: #fff; background: rgba(56, 189, 248, 0.12); border: 1px solid var(--border-neon); }
-        .nav-menu a i { margin-right: 10px; color: var(--accent-cyan); }
-        .main-wrap { margin-left: var(--sidebar-w); padding: 26px 32px; }
-        .glass-panel { background: var(--bg-card); border: 1px solid var(--border-neon); border-radius: 16px; }
-        .kpi-card { background: var(--bg-card); border: 1px solid var(--border-neon); border-radius: 16px; padding: 20px; }
-        .form-control, .form-select, .input-group-text { background-color: #080d1a !important; border: 1px solid rgba(148, 163, 184, 0.2) !important; color: #f8fafc !important; }
-        .table { --bs-table-bg: transparent; color: #e2e8f0; }
-        .table thead th { background-color: #080d1a; color: #94a3b8; font-size: 0.72rem; text-transform: uppercase; border-bottom: 1px solid var(--border-neon); }
-        @media (max-width: 992px) { .sidebar { width: 100%; height: auto; position: relative; } .main-wrap { margin-left: 0; padding: 18px; } }
+<style>
+        :root {
+            --bg-canvas: #0b0f17;
+            --bg-surface: #111827;
+            --bg-elevated: #161f30;
+            --border-subtle: #1f2937;
+            --text-primary: #f3f4f6;
+            --text-muted: #9ca3af;
+            --accent: #38bdf8;
+            --accent-warn: #f59e0b;
+            --accent-ok: #10b981;
+            --sidebar-w: 248px;
+        }
+
+        body {
+            background-color: var(--bg-canvas);
+            color: var(--text-primary);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 0.92rem;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .sidebar {
+            position: fixed;
+            inset: 0 auto 0 0;
+            width: var(--sidebar-w);
+            background-color: var(--bg-surface);
+            border-right: 1px solid var(--border-subtle);
+            display: flex;
+            flex-direction: column;
+            z-index: 1020;
+        }
+
+        .brand-box {
+            padding: 18px 20px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .nav-menu {
+            list-style: none;
+            margin: 0;
+            padding: 12px 10px;
+            flex: 1;
+        }
+
+        .nav-menu li + li {
+            margin-top: 2px;
+        }
+
+        .nav-menu a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 12px;
+            border-radius: 6px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.875rem;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .nav-menu a i {
+            font-size: 1rem;
+            opacity: 0.85;
+        }
+
+        .nav-menu a:hover {
+            color: var(--text-primary);
+            background-color: var(--bg-elevated);
+        }
+
+        .nav-menu a.active {
+            color: var(--text-primary);
+            background-color: rgba(56, 189, 248, 0.12);
+            border-left: 2px solid var(--accent);
+            padding-left: 10px;
+        }
+
+        .main-wrap {
+            margin-left: var(--sidebar-w);
+            padding: 24px 28px 40px;
+            max-width: 1440px;
+        }
+
+        .panel, .glass-panel {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+        }
+
+        .stat-box, .kpi-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            padding: 16px 18px;
+        }
+
+        .form-control,
+        .form-select {
+            background-color: var(--bg-canvas) !important;
+            border: 1px solid #283447 !important;
+            color: var(--text-primary) !important;
+            border-radius: 6px;
+            font-size: 0.875rem;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--accent) !important;
+            box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.15) !important;
+        }
+
+        .table {
+            --bs-table-bg: transparent;
+            --bs-table-hover-bg: rgba(255, 255, 255, 0.025);
+            --bs-table-border-color: var(--border-subtle);
+            margin-bottom: 0;
+        }
+
+        .table thead th {
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+            border-bottom-width: 1px;
+            padding: 10px 12px;
+        }
+
+        .table tbody td {
+            padding: 11px 12px;
+            vertical-align: middle;
+        }
+
+        .notif-menu {
+            width: 350px;
+            background-color: var(--bg-elevated);
+            border: 1px solid #283447;
+            border-radius: 8px;
+            padding: 12px;
+        }
+
+        .notif-row + .notif-row {
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        @media (max-width: 991.98px) {
+            .sidebar {
+                position: static;
+                width: 100%;
+                height: auto;
+            }
+            .main-wrap {
+                margin-left: 0;
+                padding: 18px;
+            }
+        }
     </style>
 </head>
 <body>

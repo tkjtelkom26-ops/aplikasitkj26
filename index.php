@@ -1110,6 +1110,34 @@ $jumlah_notif = count($notifikasi_list);
     </div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const icons = ["bi-box-seam", "bi-layers", "bi-exclamation-triangle", "bi-check2-circle"];
+    document.querySelectorAll(".kpi-box").forEach((box, idx) => {
+        if (!box.querySelector(".kpi-badge-icon")) {
+            const span = document.createElement("span");
+            span.className = "kpi-badge-icon d-inline-flex align-items-center justify-content-center rounded-3 me-2";
+            span.style.cssText = "width:34px;height:34px;background:#eff6ff;color:#0d6efd;font-size:1rem;float:right;";
+            span.innerHTML = `<i class="bi ${icons[idx % icons.length]}"></i>`;
+            box.prepend(span);
+        }
+    });
+});
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const icons = ["bi-box-seam", "bi-layers", "bi-exclamation-triangle", "bi-check2-circle"];
+    document.querySelectorAll(".kpi-box").forEach((box, idx) => {
+        if (!box.querySelector(".kpi-badge-icon")) {
+            const span = document.createElement("span");
+            span.className = "kpi-badge-icon d-inline-flex align-items-center justify-content-center rounded-3 me-2";
+            span.style.cssText = "width:34px;height:34px;background:#eff6ff;color:#0d6efd;font-size:1rem;float:right;";
+            span.innerHTML = `<i class="bi ${icons[idx % icons.length]}"></i>`;
+            box.prepend(span);
+        }
+    });
+});
+</script>
 </body>
 </html>
 <?php $conn->close(); ?>

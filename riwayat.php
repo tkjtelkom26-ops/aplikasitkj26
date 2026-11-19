@@ -88,6 +88,79 @@ $logs = $conn->query("SELECT * FROM riwayat_log ORDER BY id DESC LIMIT 100");
             color: #1e293b !important;
             border-color: #e2e8f0 !important;
         }    
+/* === Modern Clean UI Override (Riwayat) === */
+        body {
+            background-color: #f4f6f9 !important;
+            color: #1e293b !important;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+        }
+
+        .card,
+        .card-box,
+        .box,
+        .panel,
+        .table-responsive,
+        form {
+            background-color: #ffffff !important;
+            color: #1e293b !important;
+            border: 1px solid #e2e8f0 !important;
+            border-radius: 12px !important;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05) !important;
+        }
+
+        h1, h2, h3, h4, h5, h6,
+        label,
+        .form-label {
+            color: #0f172a !important;
+            font-weight: 700 !important;
+        }
+
+        .form-control,
+        .form-select,
+        input,
+        select,
+        textarea {
+            background-color: #f8fafc !important;
+            color: #0f172a !important;
+            border: 1px solid #cbd5e1 !important;
+            border-radius: 8px !important;
+            padding: 9px 12px !important;
+        }
+
+        .btn,
+        button,
+        a.btn {
+            border-radius: 8px !important;
+            font-weight: 600 !important;
+        }
+
+        table {
+            background-color: #ffffff !important;
+            color: #1e293b !important;
+        }
+
+        table thead th {
+            background-color: #f1f5f9 !important;
+            color: #1e293b !important;
+            font-size: 0.75rem !important;
+            font-weight: 700 !important;
+            text-transform: uppercase !important;
+            letter-spacing: 0.04em !important;
+            border-bottom: 1px solid #cbd5e1 !important;
+            padding: 12px 14px !important;
+        }
+
+        table tbody td {
+            background-color: #ffffff !important;
+            color: #1e293b !important;
+            border-bottom: 1px solid #e2e8f0 !important;
+            padding: 11px 14px !important;
+            vertical-align: middle !important;
+        }
+
+        table tbody tr:hover td {
+            background-color: #f8fafc !important;
+        }
 </style>
 </head>
 <body class="p-4">

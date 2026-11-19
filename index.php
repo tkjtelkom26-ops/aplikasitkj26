@@ -266,29 +266,38 @@ $jumlah_notif = count($notifikasi_list);
             margin-top: 2px;
         }
 
-        .nav-menu a {
+.nav-menu a {
             display: flex;
             align-items: center;
             gap: 10px;
             padding: 9px 12px;
             border-radius: 8px;
-            color: #4b5563;
+            color: #374151;
             text-decoration: none;
             font-weight: 500;
             font-size: 0.875rem;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .nav-menu a i {
+            color: var(--navy-header);
+            font-size: 1rem;
         }
 
         .nav-menu a:hover {
-            background-color: var(--bg-soft);
-            color: var(--text-dark);
+            background-color: #e8eefc;
+            color: var(--navy-header);
         }
 
         .nav-menu a.active {
-            background-color: #eff6ff;
-            color: var(--navy-header);
+            background-color: var(--navy-header);
+            color: #ffffff;
             font-weight: 600;
         }
 
+        .nav-menu a.active i {
+            color: #ffffff;
+        }
         /* Area Utama */
         .main-wrap {
             margin-left: var(--sidebar-w);

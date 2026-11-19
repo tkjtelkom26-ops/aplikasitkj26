@@ -1,0 +1,69 @@
+<?php
+include 'koneksi.php';
+
+if (!isset($_SESSION['username'])) {
+    header("Location: login.php");
+    exit;
+}
+
+$current_role = $_SESSION['role'];
+$nama_lengkap = $_SESSION['nama_lengkap'] ?? 'Operator';
+$kelas_user   = $_SESSION['kelas'] ?? 'TKJ Division';
+
+$logs = $conn->query("SELECT * FROM riwayat_log ORDER BY id DESC LIMIT 100");
+?>
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <title>Riwayat & Log Detail // WMS TKJ</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body { background: #060913; color: #e2e8f0; }
+        .mono { font-family: monospace; }
+        .card-box { background: #11192e; border: 1px solid rgba(56,189,248,0.2); border-radius: 16px; }
+    </style>
+</head>
+<body class="p-4">
+<div class="container-fluid" style="max-width: 1150px;">
+    <div class="card-box p-4 mb-4 d-flex justify-content-between align-items-center">
+        <div>
+            <h4 class="fw-bold mb-1 text-white">Riwayat & Log Detail Aktivitas</h4>
+            <p class="text-secondary small mb-0">Jejak audit pelaporan siswa & tindak lanjut toolman / admin</p>
+        </div>
+        <a href="index.php" class="btn btn-sm btn-info fw-bold text-dark"><i class="bi bi-arrow-left me-1"></i>Kembali ke Command Center</a>
+    </div>
+
+    <div class="card-box p-4">
+        <div class="table-responsive">
+            <table class="table table-dark table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Waktu</th>
+                        <th>Aksi</th>
+                        <th>Detail Kejadian</th>
+                        <th>Pelapor / Eksekutor</th>
+                        <th>Kelas / Unit</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php if ($logs && $logs->num_rows > 0): while ($l = $logs->fetch_assoc()): ?>
+                    <tr>
+                        <td class="mono small text-secondary"><?php echo htmlspecialchars($l['created_at']); ?></td>
+                        <td><span class="badge bg-info bg-opacity-15 text-info border border-info border-opacity-25 mono"><?php echo htmlspecialchars($l['aksi']); ?></span></td>
+                        <td><?php echo htmlspecialchars($l['detail']); ?></td>
+                        <td class="mono small text-info"><?php echo htmlspecialchars($l['pelapor']); ?></td>
+                        <td class="mono small text-secondary"><?php echo htmlspecialchars($l['kelas']); ?></td>
+                    </tr>
+                    <?php endwhile; else: ?>
+                    <tr><td colspan="5" class="text-center py-4 text-secondary">Belum ada catatan log.</td></tr>
+                    <?php endif; ?>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>
+<?php $conn->close(); ?>

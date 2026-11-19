@@ -1,0 +1,480 @@
+<?php
+include 'koneksi.php';
+
+if (!isset($_SESSION['username'])) {
+    header("Location: login.php");
+    exit;
+}
+
+$current_user = $_SESSION['username'];
+$current_role = $_SESSION['role'];
+$nama_lengkap = $_SESSION['nama_lengkap'] ?? 'Operator';
+$kelas_user   = $_SESSION['kelas'] ?? 'TKJ Division';
+
+// 1. Proses Tambah Barang Masuk (Siswa & Admin)
+if (isset($_POST['submit'])) {
+    try {
+        $kode          = strtoupper(trim($_POST['kode_barang']));
+        $nama          = trim($_POST['nama_barang']);
+        $kategori      = trim($_POST['kategori']);
+        $stok_val      = (int) $_POST['stok'];
+        $nama_pelapor  = trim($_POST['nama_pelapor']);
+        $kelas_pelapor = trim($_POST['kelas_pelapor']);
+        $identitas_gab = $nama_pelapor . " (" . $kelas_pelapor . ")";
+
+        $stmt = $conn->prepare("INSERT INTO barang (kode_barang, nama_barang, kategori, stok, pelapor, rusak, status_penanganan) VALUES (?, ?, ?, ?, ?, 0, 'aman')");
+        $stmt->bind_param("sssis", $kode, $nama, $kategori, $stok_val, $identitas_gab);
+        $stmt->execute();
+        $stmt->close();
+
+        $log_aksi   = "BARANG MASUK";
+        $log_detail = "Menambahkan perangkat [$kode] $nama ($kategori) sejumlah $stok_val unit.";
+        $stmt_log   = $conn->prepare("INSERT INTO riwayat_log (aksi, detail, pelapor, kelas) VALUES (?, ?, ?, ?)");
+        $stmt_log->bind_param("ssss", $log_aksi, $log_detail, $nama_pelapor, $kelas_pelapor);
+        $stmt_log->execute();
+        $stmt_log->close();
+
+        header("Location: index.php?status=sukses_tambah");
+        exit;
+    } catch (Exception $e) {
+        die("<div style='background:#111;color:#ff5555;padding:20px;font-family:monospace;'><h3>[ERROR TAMBAH BARANG]:</h3> " . htmlspecialchars($e->getMessage()) . "<br><br><a href='index.php' style='color:#38bdf8;'>Kembali</a></div>");
+    }
+}
+
+// 2. Proses Laporan Barang Rusak / Keluar (Siswa & Admin)
+if (isset($_POST['lapor_rusak'])) {
+    try {
+        $barang_id     = (int) $_POST['barang_id'];
+        $jumlah_rusak  = (int) $_POST['jumlah_rusak'];
+        $keterangan    = trim($_POST['keterangan']);
+        $nama_pelapor  = trim($_POST['nama_pelapor']);
+        $kelas_pelapor = trim($_POST['kelas_pelapor']);
+
+        $cek = $conn->prepare("SELECT kode_barang, nama_barang, stok, rusak FROM barang WHERE id = ?");
+        $cek->bind_param("i", $barang_id);
+        $cek->execute();
+        $brg = $cek->get_result()->fetch_assoc();
+        $cek->close();
+
+        if (!$brg) {
+            throw new Exception("Perangkat tidak ditemukan.");
+        }
+        if ($jumlah_rusak <= 0 || $jumlah_rusak > (int)$brg['stok']) {
+            throw new Exception("Jumlah rusak/keluar tidak valid atau melebihi stok (" . (int)$brg['stok'] . " unit).");
+        }
+
+        $stok_baru  = (int)$brg['stok'] - $jumlah_rusak;
+        $rusak_baru = (int)$brg['rusak'] + $jumlah_rusak;
+
+        $upd = $conn->prepare("UPDATE barang SET stok = ?, rusak = ?, status_penanganan = 'perlu_tindakan' WHERE id = ?");
+        $upd->bind_param("iii", $stok_baru, $rusak_baru, $barang_id);
+        $upd->execute();
+        $upd->close();
+
+        $log_aksi   = "LAPOR RUSAK/KELUAR";
+        $log_detail = "Melaporkan $jumlah_rusak unit [" . $brg['kode_barang'] . "] " . $brg['nama_barang'] . " rusak/keluar. Ket: $keterangan";
+        $stmt_log   = $conn->prepare("INSERT INTO riwayat_log (aksi, detail, pelapor, kelas) VALUES (?, ?, ?, ?)");
+        $stmt_log->bind_param("ssss", $log_aksi, $log_detail, $nama_pelapor, $kelas_pelapor);
+        $stmt_log->execute();
+        $stmt_log->close();
+
+        header("Location: index.php?status=sukses_rusak");
+        exit;
+    } catch (Exception $e) {
+        die("<div style='background:#111;color:#ff5555;padding:20px;font-family:monospace;'><h3>[ERROR LAPOR RUSAK]:</h3> " . htmlspecialchars($e->getMessage()) . "<br><br><a href='index.php' style='color:#38bdf8;'>Kembali</a></div>");
+    }
+}
+
+// 3. Proses Tindak Lanjut Selesai oleh Admin / Toolman
+if (isset($_GET['selesai_id']) && $current_role === 'admin') {
+    try {
+        $id_selesai = (int) $_GET['selesai_id'];
+        $cek = $conn->prepare("SELECT kode_barang, nama_barang FROM barang WHERE id = ?");
+        $cek->bind_param("i", $id_selesai);
+        $cek->execute();
+        $brg = $cek->get_result()->fetch_assoc();
+        $cek->close();
+
+        if ($brg) {
+            $upd = $conn->prepare("UPDATE barang SET status_penanganan = 'selesai' WHERE id = ?");
+            $upd->bind_param("i", $id_selesai);
+            $upd->execute();
+            $upd->close();
+
+            $log_aksi   = "SELESAI DITANGANI";
+            $log_detail = "Admin/Toolman menandai penanganan [" . $brg['kode_barang'] . "] " . $brg['nama_barang'] . " sebagai SELESAI.";
+            $stmt_log   = $conn->prepare("INSERT INTO riwayat_log (aksi, detail, pelapor, kelas) VALUES (?, ?, ?, ?)");
+            $stmt_log->bind_param("ssss", $log_aksi, $log_detail, $nama_lengkap, $kelas_user);
+            $stmt_log->execute();
+            $stmt_log->close();
+        }
+
+        header("Location: index.php?status=sukses_selesai");
+        exit;
+    } catch (Exception $e) {
+        die("<div style='background:#111;color:#ff5555;padding:20px;font-family:monospace;'><h3>[ERROR TINDAK LANJUT]:</h3> " . htmlspecialchars($e->getMessage()) . "<br><br><a href='index.php' style='color:#38bdf8;'>Kembali</a></div>");
+    }
+}
+
+// 4. Proses Tambah Data Siswa / Pegawai & Role (Khusus Admin)
+if (isset($_POST['tambah_akun']) && $current_role === 'admin') {
+    try {
+        $u_nama  = trim($_POST['u_nama']);
+        $u_kelas = trim($_POST['u_kelas']);
+        $u_user  = trim($_POST['u_username']);
+        $u_pass  = trim($_POST['u_password']);
+        $u_role  = $_POST['u_role'] === 'admin' ? 'admin' : 'siswa';
+
+        $cek_u = $conn->prepare("SELECT id FROM users WHERE username = ?");
+        $cek_u->bind_param("s", $u_user);
+        $cek_u->execute();
+        if ($cek_u->get_result()->num_rows > 0) {
+            throw new Exception("Username '$u_user' sudah terdaftar.");
+        }
+        $cek_u->close();
+
+        $ins_u = $conn->prepare("INSERT INTO users (username, password, role, nama_lengkap, kelas, status_akun) VALUES (?, ?, ?, ?, ?, 'aktif')");
+        $ins_u->bind_param("sssss", $u_user, $u_pass, $u_role, $u_nama, $u_kelas);
+        $ins_u->execute();
+        $ins_u->close();
+
+        $log_aksi   = "TAMBAH AKUN";
+        $log_detail = "Mendaftarkan akun [$u_user] ($u_nama - $u_kelas) dengan role '$u_role'.";
+        $stmt_log   = $conn->prepare("INSERT INTO riwayat_log (aksi, detail, pelapor, kelas) VALUES (?, ?, ?, ?)");
+        $stmt_log->bind_param("ssss", $log_aksi, $log_detail, $nama_lengkap, $kelas_user);
+        $stmt_log->execute();
+        $stmt_log->close();
+
+        header("Location: index.php?status=sukses_akun");
+        exit;
+    } catch (Exception $e) {
+        die("<div style='background:#111;color:#ff5555;padding:20px;font-family:monospace;'><h3>[ERROR TAMBAH AKUN]:</h3> " . htmlspecialchars($e->getMessage()) . "<br><br><a href='index.php' style='color:#38bdf8;'>Kembali</a></div>");
+    }
+}
+
+// Statistik Command Center
+$stat_query = $conn->query("SELECT 
+    COUNT(*) AS total_jenis, 
+    COALESCE(SUM(stok), 0) AS total_stok, 
+    COALESCE(SUM(rusak), 0) AS total_rusak,
+    SUM(CASE WHEN status_penanganan = 'perlu_tindakan' THEN 1 ELSE 0 END) AS perlu_tindakan
+    FROM barang");
+$stats = $stat_query->fetch_assoc();
+
+$pencarian = isset($_GET['cari']) ? trim($_GET['cari']) : "";
+$filter    = isset($_GET['filter']) ? $_GET['filter'] : "semua";
+$where_clauses = [];
+$params = [];
+$types = "";
+
+if ($pencarian !== "") {
+    $where_clauses[] = "(kode_barang LIKE ? OR nama_barang LIKE ? OR kategori LIKE ? OR pelapor LIKE ?)";
+    $like = "%" . $pencarian . "%";
+    $params[] = $like; $params[] = $like; $params[] = $like; $params[] = $like;
+    $types .= "ssss";
+}
+if ($filter === "perlu_tindakan") { $where_clauses[] = "status_penanganan = 'perlu_tindakan'"; }
+elseif ($filter === "selesai") { $where_clauses[] = "status_penanganan = 'selesai'"; }
+elseif ($filter === "aman") { $where_clauses[] = "status_penanganan = 'aman'"; }
+
+$sql = "SELECT * FROM barang";
+if (!empty($where_clauses)) { $sql .= " WHERE " . implode(" AND ", $where_clauses); }
+$sql .= " ORDER BY id DESC";
+
+if (!empty($params)) {
+    $stmt = $conn->prepare($sql);
+    $stmt->bind_param($types, ...$params);
+    $stmt->execute();
+    $result = $stmt->get_result();
+} else {
+    $result = $conn->query($sql);
+}
+
+$daftar_barang_select = $conn->query("SELECT id, kode_barang, nama_barang, stok FROM barang WHERE stok > 0 ORDER BY nama_barang ASC");
+$daftar_users = ($current_role === 'admin') ? $conn->query("SELECT username, nama_lengkap, kelas, role, status_akun FROM users ORDER BY id DESC") : null;
+?>
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WMS TKJ // Command Center 2-Way</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --sidebar-w: 265px; --bg-main: #060913; --bg-panel: #0d1323; --bg-card: #11192e; --border-neon: rgba(56, 189, 248, 0.2); --accent-cyan: #38bdf8; }
+        body { background-color: var(--bg-main); color: #e2e8f0; font-family: 'Plus Jakarta Sans', sans-serif; min-height: 100vh; }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+        .sidebar { position: fixed; top: 0; left: 0; width: var(--sidebar-w); height: 100vh; background: var(--bg-panel); border-right: 1px solid var(--border-neon); z-index: 1000; display: flex; flex-direction: column; }
+        .brand-box { padding: 22px; border-bottom: 1px solid var(--border-neon); }
+        .nav-menu { padding: 18px 12px; list-style: none; margin: 0; flex-grow: 1; }
+        .nav-menu a { display: flex; align-items: center; padding: 11px 14px; color: #94a3b8; text-decoration: none; border-radius: 10px; margin-bottom: 6px; font-weight: 500; }
+        .nav-menu a:hover, .nav-menu a.active { color: #fff; background: rgba(56, 189, 248, 0.12); border: 1px solid var(--border-neon); }
+        .nav-menu a i { margin-right: 10px; color: var(--accent-cyan); }
+        .main-wrap { margin-left: var(--sidebar-w); padding: 26px 32px; }
+        .glass-panel { background: var(--bg-card); border: 1px solid var(--border-neon); border-radius: 16px; }
+        .kpi-card { background: var(--bg-card); border: 1px solid var(--border-neon); border-radius: 16px; padding: 20px; }
+        .form-control, .form-select, .input-group-text { background-color: #080d1a !important; border: 1px solid rgba(148, 163, 184, 0.2) !important; color: #f8fafc !important; }
+        .table { --bs-table-bg: transparent; color: #e2e8f0; }
+        .table thead th { background-color: #080d1a; color: #94a3b8; font-size: 0.72rem; text-transform: uppercase; border-bottom: 1px solid var(--border-neon); }
+        @media (max-width: 992px) { .sidebar { width: 100%; height: auto; position: relative; } .main-wrap { margin-left: 0; padding: 18px; } }
+    </style>
+</head>
+<body>
+<aside class="sidebar">
+    <div class="brand-box">
+        <div class="fw-bold mono text-white fs-5">WMS<span class="text-info">//</span>TKJ</div>
+        <small class="text-muted mono" style="font-size: 0.7rem;">COMMAND CENTER 2-WAY</small>
+    </div>
+    <ul class="nav-menu">
+        <li><a href="index.php" class="active"><i class="bi bi-grid-1x2-fill"></i> Command Center</a></li>
+        <li><a href="riwayat.php"><i class="bi bi-clock-history"></i> Riwayat & Log Detail</a></li>
+        <li><a href="index.php?filter=perlu_tindakan"><i class="bi bi-exclamation-octagon"></i> Perlu Tindakan</a></li>
+        <li><a href="index.php?filter=selesai"><i class="bi bi-check2-circle"></i> Selesai Ditangani</a></li>
+        <li><a href="logout.php" class="text-danger"><i class="bi bi-box-arrow-right text-danger"></i> Logout</a></li>
+    </ul>
+    <div class="p-3 m-3 rounded-3" style="background: #080d1a; border: 1px solid var(--border-neon);">
+        <div class="mono small text-info fw-bold"><?php echo htmlspecialchars($nama_lengkap); ?></div>
+        <div class="mono small text-secondary"><?php echo htmlspecialchars($kelas_user); ?></div>
+        <div class="mono small text-secondary mt-1">ROLE: <span class="text-uppercase text-info"><?php echo htmlspecialchars($current_role); ?></span></div>
+    </div>
+</aside>
+
+<main class="main-wrap">
+    <div class="glass-panel p-4 mb-4 d-flex justify-content-between align-items-center">
+        <div>
+            <h4 class="fw-bold mb-1 text-white">Command Center Pelaporan 2 Arah</h4>
+            <p class="text-secondary small mb-0">Alur pelaporan siswa & penyelesaian tindak lanjut oleh toolman / admin</p>
+        </div>
+        <span class="badge bg-info bg-opacity-10 text-info border border-info border-opacity-25 mono px-3 py-2">
+            <?php echo strtoupper(htmlspecialchars($current_role)); ?> MODE
+        </span>
+    </div>
+
+    <?php if (isset($_GET['status'])): ?>
+        <div class="alert alert-info alert-dismissible fade show border-0 mb-4" style="background: rgba(56,189,248,0.15); color: #38bdf8;" role="alert">
+            <strong>[SYSTEM LOG]:</strong>
+            <?php
+                if ($_GET['status'] == 'sukses_tambah') echo "Laporan barang masuk tersimpan dan tercatat di log.";
+                elseif ($_GET['status'] == 'sukses_rusak') echo "Laporan barang rusak/keluar tercatat; stok diperbarui & menunggu tindak lanjut.";
+                elseif ($_GET['status'] == 'sukses_selesai') echo "Tindak lanjut barang telah ditandai SELESAI oleh admin/toolman.";
+                elseif ($_GET['status'] == 'sukses_akun') echo "Data siswa/pegawai baru beserta role berhasil ditambahkan.";
+            ?>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert"></button>
+        </div>
+    <?php endif; ?>
+
+    <div class="row g-3 mb-4">
+        <div class="col-sm-6 col-xl-3"><div class="kpi-card"><div class="text-secondary small text-uppercase">Total Jenis SKU</div><h2 class="fw-bold mono text-white mb-0"><?php echo $stats['total_jenis']; ?></h2></div></div>
+        <div class="col-sm-6 col-xl-3"><div class="kpi-card"><div class="text-secondary small text-uppercase">Stok Tersedia</div><h2 class="fw-bold mono text-info mb-0"><?php echo $stats['total_stok']; ?></h2></div></div>
+        <div class="col-sm-6 col-xl-3"><div class="kpi-card"><div class="text-secondary small text-uppercase">Unit Rusak / Keluar</div><h2 class="fw-bold mono text-warning mb-0"><?php echo $stats['total_rusak']; ?></h2></div></div>
+        <div class="col-sm-6 col-xl-3"><div class="kpi-card"><div class="text-secondary small text-uppercase">Perlu Tindakan</div><h2 class="fw-bold mono text-danger mb-0"><?php echo $stats['perlu_tindakan']; ?></h2></div></div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-lg-6">
+            <div class="glass-panel p-4 h-100">
+                <h6 class="fw-bold mono text-info text-uppercase mb-3"><i class="bi bi-box-arrow-in-down me-2"></i>Form Laporan Barang Masuk</h6>
+                <form method="POST" action="">
+                    <div class="row g-2 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label small text-secondary">NAMA PELAPOR (Bisa Diganti)</label>
+                            <input type="text" name="nama_pelapor" class="form-control mono text-info" value="<?php echo htmlspecialchars($nama_lengkap); ?>" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small text-secondary">KELAS (Bisa Diganti)</label>
+                            <input type="text" name="kelas_pelapor" class="form-control mono text-info" value="<?php echo htmlspecialchars($kelas_user); ?>" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small text-secondary">KATEGORI</label>
+                        <select name="kategori" class="form-select mono" required>
+                            <option value="Router">Router / Gateway</option>
+                            <option value="Switch">Switch Hub</option>
+                            <option value="Kabel">Kabel UTP / Fiber Optic</option>
+                            <option value="Access Point">Access Point / WiFi</option>
+                            <option value="Server/PC">Server / Workstation</option>
+                            <option value="Tools">Tools & Crimping</option>
+                        </select>
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label small text-secondary">KODE SKU</label>
+                            <input type="text" name="kode_barang" class="form-control mono" placeholder="RTR-001" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small text-secondary">JUMLAH STOK</label>
+                            <input type="number" name="stok" class="form-control mono" min="0" placeholder="10" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small text-secondary">NAMA PERANGKAT</label>
+                        <input type="text" name="nama_barang" class="form-control" placeholder="MikroTik hEX RB750Gr3" required>
+                    </div>
+                    <button type="submit" name="submit" class="btn btn-info w-100 py-2 fw-bold text-dark">KIRIM LAPORAN MASUK</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="glass-panel p-4 h-100">
+                <h6 class="fw-bold mono text-warning text-uppercase mb-3"><i class="bi bi-tools me-2"></i>Form Laporan Barang Rusak / Keluar</h6>
+                <form method="POST" action="">
+                    <div class="row g-2 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label small text-secondary">NAMA PELAPOR (Bisa Diganti)</label>
+                            <input type="text" name="nama_pelapor" class="form-control mono text-info" value="<?php echo htmlspecialchars($nama_lengkap); ?>" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small text-secondary">KELAS (Bisa Diganti)</label>
+                            <input type="text" name="kelas_pelapor" class="form-control mono text-info" value="<?php echo htmlspecialchars($kelas_user); ?>" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small text-secondary">PILIH PERANGKAT</label>
+                        <select name="barang_id" class="form-select mono" required>
+                            <?php while ($b = $daftar_barang_select->fetch_assoc()): ?>
+                                <option value="<?php echo $b['id']; ?>">
+                                    [<?php echo htmlspecialchars($b['kode_barang']); ?>] <?php echo htmlspecialchars($b['nama_barang']); ?> (Stok: <?php echo $b['stok']; ?>)
+                                </option>
+                            <?php endwhile; ?>
+                        </select>
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-md-5">
+                            <label class="form-label small text-secondary">JUMLAH UNIT</label>
+                            <input type="number" name="jumlah_rusak" class="form-control mono" min="1" placeholder="1" required>
+                        </div>
+                        <div class="col-md-7">
+                            <label class="form-label small text-secondary">KETERANGAN RUSAK / KELUAR</label>
+                            <input type="text" name="keterangan" class="form-control" placeholder="Port LAN mati / Praktik lab" required>
+                        </div>
+                    </div>
+                    <button type="submit" name="lapor_rusak" class="btn btn-warning w-100 py-2 fw-bold text-dark">KIRIM LAPORAN RUSAK / KELUAR</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <?php if ($current_role === 'admin'): ?>
+    <div class="glass-panel p-4 mb-4">
+        <h6 class="fw-bold mono text-info text-uppercase mb-3"><i class="bi bi-person-plus-fill me-2"></i>Manajemen Siswa & Pegawai (Tambah Akun & Role)</h6>
+        <form method="POST" action="" class="row g-2 mb-4">
+            <div class="col-md-3">
+                <input type="text" name="u_nama" class="form-control form-control-sm" placeholder="Nama Lengkap Siswa / Pegawai" required>
+            </div>
+            <div class="col-md-2">
+                <input type="text" name="u_kelas" class="form-control form-control-sm mono" placeholder="Kelas / Toolman" required>
+            </div>
+            <div class="col-md-2">
+                <input type="text" name="u_username" class="form-control form-control-sm mono" placeholder="Username" required>
+            </div>
+            <div class="col-md-2">
+                <input type="text" name="u_password" class="form-control form-control-sm mono" placeholder="Password" required>
+            </div>
+            <div class="col-md-2">
+                <select name="u_role" class="form-select form-select-sm mono" required>
+                    <option value="siswa">Role: Siswa</option>
+                    <option value="admin">Role: Admin / Toolman</option>
+                </select>
+            </div>
+            <div class="col-md-1">
+                <button type="submit" name="tambah_akun" class="btn btn-sm btn-info w-100 fw-bold text-dark">Simpan</button>
+            </div>
+        </form>
+
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>Nama Lengkap</th>
+                        <th>Kelas / Jabatan</th>
+                        <th>Role</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php while ($u = $daftar_users->fetch_assoc()): ?>
+                    <tr>
+                        <td class="mono text-info"><?php echo htmlspecialchars($u['username']); ?></td>
+                        <td><?php echo htmlspecialchars($u['nama_lengkap']); ?></td>
+                        <td class="mono small text-secondary"><?php echo htmlspecialchars($u['kelas']); ?></td>
+                        <td><span class="badge <?php echo $u['role'] === 'admin' ? 'bg-info text-dark' : 'bg-secondary text-light'; ?> mono"><?php echo htmlspecialchars($u['role']); ?></span></td>
+                    </tr>
+                    <?php endwhile; ?>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <?php endif; ?>
+
+    <div class="glass-panel p-4">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-3">
+            <div class="d-flex gap-2">
+                <a href="index.php" class="badge text-decoration-none <?php echo $filter=='semua'?'bg-info text-dark':'bg-dark text-secondary border border-secondary'; ?>">Semua</a>
+                <a href="index.php?filter=perlu_tindakan" class="badge text-decoration-none <?php echo $filter=='perlu_tindakan'?'bg-danger text-white':'bg-dark text-secondary border border-secondary'; ?>">Perlu Tindakan</a>
+                <a href="index.php?filter=selesai" class="badge text-decoration-none <?php echo $filter=='selesai'?'bg-success text-white':'bg-dark text-secondary border border-secondary'; ?>">Selesai</a>
+            </div>
+            <form method="GET" action="" class="d-flex gap-2">
+                <input type="text" name="cari" class="form-control form-control-sm" placeholder="Cari SKU / Nama / Pelapor..." value="<?php echo htmlspecialchars($pencarian); ?>">
+                <button type="submit" class="btn btn-sm btn-info fw-semibold">Cari</button>
+            </form>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Kode SKU</th>
+                        <th>Kategori</th>
+                        <th>Nama Perangkat</th>
+                        <th>Stok</th>
+                        <th>Rusak/Keluar</th>
+                        <th>Pelapor</th>
+                        <th>Status Penanganan</th>
+                        <?php if ($current_role === 'admin'): ?>
+                            <th class="text-end">Tindak Lanjut Admin</th>
+                        <?php endif; ?>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php if ($result->num_rows > 0): while ($row = $result->fetch_assoc()): $st = $row['status_penanganan'] ?? 'aman'; ?>
+                    <tr>
+                        <td class="mono text-info"><?php echo htmlspecialchars($row['kode_barang']); ?></td>
+                        <td class="mono small text-secondary"><?php echo htmlspecialchars($row['kategori'] ?? 'Router'); ?></td>
+                        <td class="fw-semibold"><?php echo htmlspecialchars($row['nama_barang']); ?></td>
+                        <td class="mono fw-bold text-info"><?php echo (int)$row['stok']; ?></td>
+                        <td class="mono fw-bold text-warning"><?php echo (int)($row['rusak'] ?? 0); ?></td>
+                        <td class="mono small text-secondary"><?php echo htmlspecialchars($row['pelapor'] ?? '-'); ?></td>
+                        <td>
+                            <?php if ($st === 'perlu_tindakan'): ?>
+                                <span class="badge bg-danger bg-opacity-20 text-danger border border-danger border-opacity-50">Perlu Tindakan</span>
+                            <?php elseif ($st === 'selesai'): ?>
+                                <span class="badge bg-success bg-opacity-20 text-success border border-success border-opacity-50">Selesai</span>
+                            <?php else: ?>
+                                <span class="badge bg-info bg-opacity-20 text-info border border-info border-opacity-50">Aman</span>
+                            <?php endif; ?>
+                        </td>
+                        <?php if ($current_role === 'admin'): ?>
+                            <td class="text-end">
+                                <?php if ($st === 'perlu_tindakan'): ?>
+                                    <a href="index.php?selesai_id=<?php echo $row['id']; ?>" class="btn btn-sm btn-success me-1">Selesai Tangani</a>
+                                <?php endif; ?>
+                                <a href="edit.php?id=<?php echo $row['id']; ?>" class="btn btn-sm btn-outline-warning me-1"><i class="bi bi-pencil-square"></i></a>
+                                <a href="hapus.php?id=<?php echo $row['id']; ?>" class="btn btn-sm btn-outline-danger" onclick="return confirm('Hapus data ini?')"><i class="bi bi-trash3"></i></a>
+                            </td>
+                        <?php endif; ?>
+                    </tr>
+                    <?php endwhile; else: ?>
+                    <tr><td colspan="8" class="text-center py-4 text-secondary">Belum ada data perangkat.</td></tr>
+                    <?php endif; ?>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+<?php $conn->close(); ?>

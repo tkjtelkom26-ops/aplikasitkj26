@@ -399,24 +399,23 @@ $jumlah_notif = count($notifikasi_list);
 <body>
 <aside class="sidebar">
     <div class="brand-box">
-        <div class="fw-bold mono text-white fs-5">WMS<span class="text-info">//</span>TKJ</div>
-        <small class="text-muted mono" style="font-size: 0.7rem;">COMMAND CENTER 2-WAY</small>
+        <div class="fw-bold mono fs-5" style="color: var(--navy-header);">WMS<span style="color: #2563eb;">//TKJ</span></div>
+        <small class="mono" style="font-size: 0.7rem; color: var(--text-sub);">COMMAND CENTER 2-WAY</small>
     </div>
     <ul class="nav-menu">
-        <li><a href="index.php" class="active"><i class="bi bi-grid-1x2-fill"></i> Command Center</a></li>
+        <li><a href="index.php" class="<?php echo empty($_GET['filter']) ? 'active' : ''; ?>"><i class="bi bi-grid-1x2-fill"></i> Command Center</a></li>
         <li><a href="riwayat.php"><i class="bi bi-clock-history"></i> Riwayat & Log Detail</a></li>
-<li><a href="peminjaman.php"><i class="bi bi-arrow-left-right"></i> Peminjaman Lab</a></li>
-        <li><a href="index.php?filter=perlu_tindakan"><i class="bi bi-exclamation-octagon"></i> Perlu Tindakan</a></li>
-        <li><a href="index.php?filter=selesai"><i class="bi bi-check2-circle"></i> Selesai Ditangani</a></li>
+        <li><a href="peminjaman.php"><i class="bi bi-arrow-left-right"></i> Peminjaman Lab</a></li>
+        <li><a href="index.php?filter=perlu_tindakan" class="<?php echo (($_GET['filter'] ?? '') === 'perlu_tindakan') ? 'active' : ''; ?>"><i class="bi bi-exclamation-octagon"></i> Perlu Tindakan</a></li>
+        <li><a href="index.php?filter=selesai" class="<?php echo (($_GET['filter'] ?? '') === 'selesai') ? 'active' : ''; ?>"><i class="bi bi-check2-circle"></i> Selesai Ditangani</a></li>
         <li><a href="logout.php" class="text-danger"><i class="bi bi-box-arrow-right text-danger"></i> Logout</a></li>
     </ul>
-    <div class="p-3 m-3 rounded-3" style="background: #080d1a; border: 1px solid var(--border-neon);">
-        <div class="mono small text-info fw-bold"><?php echo htmlspecialchars($nama_lengkap); ?></div>
-        <div class="mono small text-secondary"><?php echo htmlspecialchars($kelas_user); ?></div>
-        <div class="mono small text-secondary mt-1">ROLE: <span class="text-uppercase text-info"><?php echo htmlspecialchars($current_role); ?></span></div>
+    <div class="p-3 m-3 rounded-3" style="background: var(--bg-soft); border: 1px solid var(--border-light);">
+        <div class="mono small fw-bold" style="color: var(--text-dark);"><?php echo htmlspecialchars($nama_lengkap); ?></div>
+        <div class="mono small" style="color: var(--text-sub);"><?php echo htmlspecialchars($kelas_user); ?></div>
+        <div class="mono small mt-1" style="color: var(--text-sub);">ROLE: <span class="text-uppercase fw-semibold" style="color: var(--navy-header);"><?php echo htmlspecialchars($current_role); ?></span></div>
     </div>
 </aside>
-
 <main class="main-wrap">
 <div class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-4">
         <div>

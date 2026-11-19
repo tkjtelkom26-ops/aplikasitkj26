@@ -105,6 +105,36 @@ button[type="submit"],
     border-radius: 8px !important;
     font-weight: 700 !important;
 }
+/* === Perapihan Layout & Kotak Info Login === */
+.login-card,
+.login-box,
+.card,
+.card-box {
+    max-width: 420px !important;
+    width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding: 28px !important;
+    background-color: #ffffff !important;
+    color: #1e293b !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 14px !important;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
+}
+
+/* Kotak info akun (admin_tkj / budi_tkj) */
+.login-card > div:last-child,
+.card > div:last-child,
+.alert,
+.demo-box,
+.info-box {
+    background-color: #f8fafc !important;
+    color: #334155 !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 10px !important;
+    padding: 12px 14px !important;
+    margin-top: 16px !important;
+}
 </style>
 </head>
 <body>

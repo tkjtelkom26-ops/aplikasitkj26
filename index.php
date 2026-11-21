@@ -921,6 +921,55 @@ table tbody td,
     border-color: #f1f5f9 !important;
     vertical-align: middle !important;
 }
+/* Badge Status Tabel Kontras & Modern */
+table tbody td .badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 5px 10px !important;
+  border-radius: 999px !important;
+  font-size: 0.75rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em !important;
+}
+
+table tbody td .badge.text-info,
+table tbody td .badge.bg-info {
+  background-color: #dcfce7 !important;
+  color: #166534 !important;
+  border-color: #86efac !important;
+}
+
+table tbody td .badge.text-success,
+table tbody td .badge.bg-success {
+  background-color: #dcfce7 !important;
+  color: #166534 !important;
+  border-color: #86efac !important;
+}
+
+table tbody td .badge.text-danger,
+table tbody td .badge.bg-danger {
+  background-color: #fee2e2 !important;
+  color: #991b1b !important;
+  border-color: #fca5a5 !important;
+}
+
+/* Profil User Menyatu dengan Sidebar Biru */
+.sidebar .card,
+.sidebar .user-box,
+.sidebar [class*="profile"],
+.sidebar [class*="user"] {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: 12px !important;
+}
+
+.sidebar .card *,
+.sidebar .user-box *,
+.sidebar [class*="profile"] *,
+.sidebar [class*="user"] * {
+  color: #ffffff !important;
+}
 </style>
 </head>
 <body>

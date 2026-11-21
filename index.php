@@ -822,7 +822,106 @@ $jumlah_notif = count($notifikasi_list);
             padding: 11px 14px !important;
             vertical-align: middle !important;
         }
-    </style>
+/* === Gaya Dashboard Terang Modern (Aman untuk Form & PHP yang Ada) === */
+body {
+    background-color: #f1f5f9 !important;
+    color: #0f172a !important;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+}
+
+.card,
+.card-body,
+form.row.g-2.mb-4 {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 14px !important;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05) !important;
+}
+
+form.row.g-2.mb-4 {
+    padding: 16px !important;
+}
+
+label,
+.form-label {
+    font-size: 0.78rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.03em !important;
+    text-transform: uppercase !important;
+    color: #334155 !important;
+}
+
+.form-control,
+.form-select,
+input[type="text"],
+input[type="number"],
+input[type="password"],
+select,
+textarea {
+    background-color: #f8fafc !important;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 10px !important;
+    padding: 9px 12px !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: #ffffff !important;
+    border-color: #2563eb !important;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14) !important;
+}
+
+button[name="submit"],
+.btn-info {
+    background-color: #1d4ed8 !important;
+    border-color: #1d4ed8 !important;
+    color: #ffffff !important;
+    border-radius: 10px !important;
+    font-weight: 700 !important;
+}
+
+button[name="lapor_rusak"],
+.btn-warning {
+    background-color: #ea580c !important;
+    border-color: #ea580c !important;
+    color: #ffffff !important;
+    border-radius: 10px !important;
+    font-weight: 700 !important;
+}
+
+button[name="tambah_akun"] {
+    background-color: #2563eb !important;
+    border-color: #2563eb !important;
+    color: #ffffff !important;
+    border-radius: 10px !important;
+    font-weight: 700 !important;
+}
+
+table,
+.table {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+}
+
+table thead th,
+.table thead th {
+    background-color: #f8fafc !important;
+    color: #475569 !important;
+    font-size: 0.78rem !important;
+    text-transform: uppercase !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+}
+
+table tbody td,
+.table tbody td {
+    border-color: #f1f5f9 !important;
+    vertical-align: middle !important;
+}
+</style>
 </head>
 <body>
 <aside class="sidebar">

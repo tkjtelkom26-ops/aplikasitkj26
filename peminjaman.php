@@ -287,6 +287,128 @@ $daftar_pinjam = $conn->query("SELECT * FROM peminjaman_lab ORDER BY id DESC LIM
         table tbody tr:hover td {
             background-color: #f8fafc !important;
         }
+
+/* === TEMA ECO-FRIENDLY GEN Z (SOFT SAGE & BENTO UI) === */
+:root {
+    --eco-bg: #f2f7f4;
+    --eco-sidebar: #064e3b;
+    --eco-primary: #10b981;
+    --eco-text: #0f2922;
+    --eco-border: #d8e8df;
+}
+
+body {
+    background-color: var(--eco-bg) !important;
+    background-image: radial-gradient(circle at top right, #dcfce7 0%, transparent 50%), radial-gradient(circle at bottom left, #d1fae5 0%, transparent 45%) !important;
+    color: var(--eco-text) !important;
+    font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif !important;
+}
+
+.sidebar {
+    background: linear-gradient(180deg, #064e3b 0%, #022c22 100%) !important;
+    background-image: linear-gradient(180deg, #064e3b 0%, #022c22 100%) !important;
+    border-right: 1px solid rgba(167, 243, 208, 0.15) !important;
+    box-shadow: 6px 0 24px rgba(6, 78, 59, 0.12) !important;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    width: 240px !important;
+    z-index: 1050 !important;
+}
+
+.main-wrap {
+    margin-left: 240px !important;
+}
+
+@media (max-width: 700px) {
+    .sidebar { position: relative !important; width: 100% !important; height: auto !important; }
+    .main-wrap { margin-left: 0 !important; }
+}
+
+.brand-box { border-bottom: 1px solid rgba(167, 243, 208, 0.15) !important; }
+.brand-box div, .brand-box * { color: #ecfdf5 !important; }
+.brand-box span { color: #34d399 !important; }
+.brand-box small { color: #a7f3d0 !important; }
+
+.nav-menu a {
+    color: #d1fae5 !important;
+    border-radius: 14px !important;
+    padding: 11px 15px !important;
+    margin-bottom: 5px !important;
+    font-weight: 500 !important;
+    transition: all 0.2s ease !important;
+}
+
+.nav-menu a i { color: #6ee7b7 !important; }
+
+.nav-menu a:hover {
+    background: rgba(52, 211, 153, 0.16) !important;
+    color: #ffffff !important;
+    transform: translateX(4px);
+}
+
+.nav-menu a.active {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35) !important;
+}
+
+.nav-menu a.active i { color: #ffffff !important; }
+.nav-menu a.text-danger, .nav-menu a.text-danger i { color: #fca5a5 !important; }
+
+.card, .login-card, .panel, .bg-white {
+    background-color: #ffffff !important;
+    border: 1px solid var(--eco-border) !important;
+    border-radius: 20px !important;
+    box-shadow: 0 10px 30px rgba(6, 78, 59, 0.06) !important;
+}
+
+.form-control, .form-select, input, select, textarea {
+    background-color: #f8fbf9 !important;
+    border: 1.5px solid #cde0d5 !important;
+    border-radius: 12px !important;
+    color: var(--eco-text) !important;
+    padding: 10px 14px !important;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--eco-primary) !important;
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15) !important;
+    background-color: #ffffff !important;
+}
+
+.btn, button[type="submit"] {
+    border-radius: 12px !important;
+    font-weight: 600 !important;
+    padding: 10px 18px !important;
+}
+
+.btn-primary, .btn-success, button[type="submit"] {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+    border: none !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.28) !important;
+}
+
+table {
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    border-radius: 16px !important;
+    overflow: hidden !important;
+}
+
+.table thead th, table th {
+    background: #064e3b !important;
+    color: #ecfdf5 !important;
+    font-weight: 600 !important;
+    border: none !important;
+    padding: 14px !important;
+}
+
+table tbody tr:nth-child(even) td { background-color: #f6faf8 !important; }
+table tbody tr:hover td { background-color: #ecfdf5 !important; }
 </style>
 </head>
 <body class="p-4">

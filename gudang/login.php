@@ -154,6 +154,84 @@ button:hover {
     color: #94a3b8;
     font-size: 12px;
 }
+
+/* === TEMA ECO-FRIENDLY GEN Z (DATA BARANG & MANAJEMEN BARANG) === */
+body {
+    background-color: #f2f7f4 !important;
+    background-image: radial-gradient(circle at top right, #dcfce7 0%, transparent 50%), radial-gradient(circle at bottom left, #d1fae5 0%, transparent 45%) !important;
+    color: #0f2922 !important;
+    font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif !important;
+}
+
+.panel, .card, .box, .form-box, .table-box, [class*="card"], [class*="panel"] {
+    background-color: #ffffff !important;
+    border: 1px solid #d8e8df !important;
+    border-radius: 20px !important;
+    box-shadow: 0 8px 24px rgba(6, 78, 59, 0.05) !important;
+}
+
+h1, h2, h3, .page-title, .header-title {
+    color: #064e3b !important;
+    font-weight: 800 !important;
+}
+
+input, select, textarea {
+    background-color: #f8fbf9 !important;
+    border: 1.5px solid #cde0d5 !important;
+    border-radius: 12px !important;
+    color: #0f2922 !important;
+    padding: 10px 14px !important;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #10b981 !important;
+    outline: none !important;
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15) !important;
+    background-color: #ffffff !important;
+}
+
+button, .btn, input[type="submit"] {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 12px !important;
+    font-weight: 600 !important;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25) !important;
+    cursor: pointer !important;
+}
+
+a[href*="hapus"], .btn-danger, .btn-delete {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important;
+    color: #ffffff !important;
+    border-radius: 10px !important;
+    padding: 6px 12px !important;
+    text-decoration: none !important;
+}
+
+a[href*="edit"], .btn-warning, .btn-edit {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important;
+    color: #ffffff !important;
+    border-radius: 10px !important;
+    padding: 6px 12px !important;
+    text-decoration: none !important;
+}
+
+table {
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    border-radius: 16px !important;
+    overflow: hidden !important;
+    background: #ffffff !important;
+}
+
+th {
+    background: #064e3b !important;
+    color: #ecfdf5 !important;
+    font-weight: 600 !important;
+}
+
+tr:nth-child(even) td { background-color: #f6faf8 !important; }
+tr:hover td { background-color: #ecfdf5 !important; }
 </style>
 </head>
 

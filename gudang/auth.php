@@ -4,8 +4,10 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
 }
 
 // Sinkronisasi sesi dari login portal utama
-if (isset($_SESSION['username']) && !isset($_SESSION['user_id'])) {
-    $_SESSION['user_id'] = $_SESSION['username'];
+if (isset($_SESSION['username'])) {
+    if (!isset($_SESSION['user_id']) || !is_numeric($_SESSION['user_id'])) {
+        $_SESSION['user_id'] = 1;
+    }
     $_SESSION['nama'] = $_SESSION['nama_lengkap'] ?? $_SESSION['username'];
 }
 

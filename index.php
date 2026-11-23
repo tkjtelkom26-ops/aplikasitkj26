@@ -970,6 +970,46 @@ table tbody td .badge.bg-danger {
 .sidebar [class*="user"] * {
   color: #ffffff !important;
 }
+
+/* Tema Biru Dongker Seragam Modul Gudang */
+body { background-color: #f1f5f9 !important; color: #1e293b !important; }
+.sidebar { background-color: #172554 !important; color: #ffffff !important; border-right: none !important; }
+.brand-box { border-bottom: 1px solid rgba(255,255,255,0.12) !important; }
+.brand-box * { color: #ffffff !important; }
+.brand-box small { color: #cbd5e1 !important; }
+.nav-menu a { color: #e2e8f0 !important; padding: 11px 14px !important; border-radius: 8px !important; }
+.nav-menu a i { color: #93c5fd !important; }
+.nav-menu a:hover, .nav-menu a.active { background-color: #2563eb !important; color: #ffffff !important; }
+.nav-menu a:hover i, .nav-menu a.active i { color: #ffffff !important; }
+.nav-menu a.text-danger, .nav-menu a.text-danger i { color: #fca5a5 !important; }
+.sidebar > div:last-child { background: rgba(255,255,255,0.08) !important; border-color: rgba(255,255,255,0.15) !important; }
+.sidebar > div:last-child * { color: #e2e8f0 !important; }
+.table thead th, table th { background-color: #1e3a8a !important; color: #ffffff !important; }
+
+/* Fix Final: Paksa Sidebar Biru Dongker & Posisi Kiri Persis Modul Gudang */
+.sidebar {
+    background: #172554 !important;
+    background-image: none !important;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    width: 240px !important;
+    z-index: 1050 !important;
+}
+.main-wrap {
+    margin-left: 240px !important;
+}
+@media (max-width: 700px) {
+    .sidebar {
+        position: relative !important;
+        width: 100% !important;
+        height: auto !important;
+    }
+    .main-wrap {
+        margin-left: 0 !important;
+    }
+}
 </style>
 </head>
 <body>

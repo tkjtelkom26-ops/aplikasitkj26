@@ -22,7 +22,7 @@ if (isset($_POST['submit'])) {
         $kelas_pelapor = trim($_POST['kelas_pelapor']);
         $identitas_gab = $nama_pelapor . " (" . $kelas_pelapor . ")";
 
-        $stmt = $conn->prepare("INSERT INTO barang (kode_barang, nama_barang, kategori, stok, pelapor, rusak, status_penanganan) VALUES (?, ?, ?, ?, ?, 0, 'aman')");
+        $stmt = $conn->prepare("INSERT INTO barang (kode_barang, nama_barang, kategori, stok, pelapor, rusak, status_penanganan) VALUES (?, ?, ?, ?, ?, 0, 'aman') ON DUPLICATE KEY UPDATE stok = stok + VALUES(stok), pelapor = VALUES(pelapor)");
         $stmt->bind_param("sssis", $kode, $nama, $kategori, $stok_val, $identitas_gab);
         $stmt->execute();
         $stmt->close();

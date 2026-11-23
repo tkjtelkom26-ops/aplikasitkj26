@@ -33,7 +33,7 @@ CREATE TABLE `barang` (
   `rusak` int DEFAULT '0',
   `status_penanganan` varchar(50) COLLATE utf8mb4_general_ci DEFAULT 'aman',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -42,7 +42,7 @@ CREATE TABLE `barang` (
 
 LOCK TABLES `barang` WRITE;
 /*!40000 ALTER TABLE `barang` DISABLE KEYS */;
-INSERT INTO `barang` VALUES (2,'KBL-001','Kabel UTP Belden Cat6','Kabel & Konektor',12,'Box','Baik',0,'aman'),(5,'SSD-001','SSD V-GEN','Perangkat Laptop & komputer',12,'unit','Baik',0,'aman'),(6,'USB001','USB LAN','Perangkat Laptop & komputer',17,'unit','Baik',0,'aman');
+INSERT INTO `barang` VALUES (2,'KBL-001','Kabel UTP Belden Cat6','Kabel & Konektor',10,'Box','Baik',1,'perlu_tindakan'),(5,'SSD-001','SSD V-GEN','Perangkat Laptop & komputer',12,'unit','Baik',0,'aman'),(6,'USB001','USB LAN','Perangkat Laptop & komputer',17,'unit','Baik',0,'aman'),(7,'kabel lan','lan','Perangkat Laptop & komputer',4,'unit','Baik',0,'aman');
 /*!40000 ALTER TABLE `barang` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -95,7 +95,7 @@ CREATE TABLE `peminjaman_lab` (
   `dipinjam_pada` datetime DEFAULT CURRENT_TIMESTAMP,
   `dikembalikan_pada` datetime DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -104,7 +104,7 @@ CREATE TABLE `peminjaman_lab` (
 
 LOCK TABLES `peminjaman_lab` WRITE;
 /*!40000 ALTER TABLE `peminjaman_lab` DISABLE KEYS */;
-INSERT INTO `peminjaman_lab` VALUES (1,5,'RTR-001','MikroTik hEX RB750Gr3',1,'Admin Jaringan','Guru/Administrator','praktek','dikembalikan','2026-11-21 18:24:14','2026-11-21 18:27:42');
+INSERT INTO `peminjaman_lab` VALUES (1,5,'RTR-001','MikroTik hEX RB750Gr3',1,'Admin Jaringan','Guru/Administrator','praktek','dikembalikan','2026-11-21 18:24:14','2026-11-21 18:27:42'),(2,2,'KBL-001','Kabel UTP Belden Cat6',1,'siswa','XII TKJ 1','mikrotik','dipinjam','2026-11-23 17:47:34',NULL);
 /*!40000 ALTER TABLE `peminjaman_lab` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -152,7 +152,7 @@ CREATE TABLE `riwayat_log` (
   `kelas` varchar(50) NOT NULL,
   `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -161,7 +161,7 @@ CREATE TABLE `riwayat_log` (
 
 LOCK TABLES `riwayat_log` WRITE;
 /*!40000 ALTER TABLE `riwayat_log` DISABLE KEYS */;
-INSERT INTO `riwayat_log` VALUES (1,'TAMBAH BARANG','Menambahkan perangkat [1] kabel lan cat 6 (Kabel) sejumlah 1 unit.','Admin Jaringan','Guru/Administrator','2026-11-19 02:44:51'),(2,'TAMBAH BARANG','Menambahkan perangkat [BRG1] 1 (Switch) sejumlah 1 unit.','agus','XII TKJ 1','2026-11-19 02:48:38'),(3,'TAMBAH BARANG','Menambahkan perangkat [BRG1] router tplink (Router) sejumlah 2 unit.','fatul','XII TKJ 1','2026-11-19 02:56:22'),(4,'HAPUS BARANG','Menghapus perangkat [BRG1] router tplink dari inventaris.','Admin Jaringan','Guru/Administrator','2026-11-19 05:25:01'),(5,'HAPUS BARANG','Menghapus perangkat [BRG1] 1 dari inventaris.','Admin Jaringan','Guru/Administrator','2026-11-19 05:25:04'),(6,'PINJAM ALAT LAB','Admin Jaringan (Guru/Administrator) meminjam 1 unit [RTR-001] MikroTik hEX RB750Gr3. Keperluan: praktek','Admin Jaringan','Guru/Administrator','2026-11-21 18:24:14'),(7,'KEMBALI ALAT LAB','Toolman/Admin menerima pengembalian 1 unit [RTR-001] MikroTik hEX RB750Gr3 dari Admin Jaringan (Guru/Administrator).','Admin Jaringan','Guru/Administrator','2026-11-21 18:27:42'),(8,'LAPOR RUSAK/KELUAR','Melaporkan 1 unit [SWT-001] Cisco Catalyst 2960 rusak/keluar. Ket: w','Admin Jaringan','Guru/Administrator','2026-11-23 14:14:22'),(9,'HAPUS BARANG','Menghapus perangkat [RTR-001] MikroTik hEX RB750Gr3 dari inventaris.','Admin Jaringan','Guru/Administrator','2026-11-23 14:14:29'),(10,'HAPUS BARANG','Menghapus perangkat [KBL-001] Kabel UTP Cat6 Roll dari inventaris.','Admin Jaringan','Guru/Administrator','2026-11-23 14:14:32');
+INSERT INTO `riwayat_log` VALUES (1,'TAMBAH BARANG','Menambahkan perangkat [1] kabel lan cat 6 (Kabel) sejumlah 1 unit.','Admin Jaringan','Guru/Administrator','2026-11-19 02:44:51'),(2,'TAMBAH BARANG','Menambahkan perangkat [BRG1] 1 (Switch) sejumlah 1 unit.','agus','XII TKJ 1','2026-11-19 02:48:38'),(3,'TAMBAH BARANG','Menambahkan perangkat [BRG1] router tplink (Router) sejumlah 2 unit.','fatul','XII TKJ 1','2026-11-19 02:56:22'),(4,'HAPUS BARANG','Menghapus perangkat [BRG1] router tplink dari inventaris.','Admin Jaringan','Guru/Administrator','2026-11-19 05:25:01'),(5,'HAPUS BARANG','Menghapus perangkat [BRG1] 1 dari inventaris.','Admin Jaringan','Guru/Administrator','2026-11-19 05:25:04'),(6,'PINJAM ALAT LAB','Admin Jaringan (Guru/Administrator) meminjam 1 unit [RTR-001] MikroTik hEX RB750Gr3. Keperluan: praktek','Admin Jaringan','Guru/Administrator','2026-11-21 18:24:14'),(7,'KEMBALI ALAT LAB','Toolman/Admin menerima pengembalian 1 unit [RTR-001] MikroTik hEX RB750Gr3 dari Admin Jaringan (Guru/Administrator).','Admin Jaringan','Guru/Administrator','2026-11-21 18:27:42'),(8,'LAPOR RUSAK/KELUAR','Melaporkan 1 unit [SWT-001] Cisco Catalyst 2960 rusak/keluar. Ket: w','Admin Jaringan','Guru/Administrator','2026-11-23 14:14:22'),(9,'HAPUS BARANG','Menghapus perangkat [RTR-001] MikroTik hEX RB750Gr3 dari inventaris.','Admin Jaringan','Guru/Administrator','2026-11-23 14:14:29'),(10,'HAPUS BARANG','Menghapus perangkat [KBL-001] Kabel UTP Cat6 Roll dari inventaris.','Admin Jaringan','Guru/Administrator','2026-11-23 14:14:32'),(11,'LAPOR RUSAK/KELUAR','Melaporkan 1 unit [KBL-001] Kabel UTP Belden Cat6 rusak/keluar. Ket: lan','siswa','XII TKJ 1','2026-11-23 17:46:01'),(12,'PINJAM ALAT LAB','siswa (XII TKJ 1) meminjam 1 unit [KBL-001] Kabel UTP Belden Cat6. Keperluan: mikrotik','siswa','XII TKJ 1','2026-11-23 17:47:34');
 /*!40000 ALTER TABLE `riwayat_log` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -189,7 +189,7 @@ CREATE TABLE `stock_opname` (
   KEY `fk_opname_verifikator` (`verified_by`),
   CONSTRAINT `fk_opname_pembuat` FOREIGN KEY (`created_by`) REFERENCES `pengguna` (`id`),
   CONSTRAINT `fk_opname_verifikator` FOREIGN KEY (`verified_by`) REFERENCES `pengguna` (`id`) ON DELETE SET NULL
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -307,4 +307,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-11-23 16:17:12
+-- Dump completed on 2026-11-23 17:48:01

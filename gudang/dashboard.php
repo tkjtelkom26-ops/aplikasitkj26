@@ -445,6 +445,48 @@ th, th * {
 button, button *, .btn, .btn * {
     color: #ffffff !important;
 }
+
+/* === FIX SIDEBAR HIJAU HUTAN SERAGAM (FOTO 2) === */
+.wms-sidebar, aside.wms-sidebar {
+    background: linear-gradient(180deg, #064e3b 0%, #022c22 100%) !important;
+    background-color: #064e3b !important;
+    border-right: 1px solid rgba(167, 243, 208, 0.15) !important;
+}
+
+.wms-sidebar .wms-logo { color: #ecfdf5 !important; }
+.wms-sidebar .wms-logo span { color: #34d399 !important; }
+.wms-sidebar .wms-subtitle { color: #a7f3d0 !important; }
+.wms-sidebar .wms-menu-title { color: #6ee7b7 !important; }
+
+.wms-sidebar nav a {
+    background: transparent !important;
+    color: #d1fae5 !important;
+    border: none !important;
+    border-radius: 14px !important;
+}
+
+.wms-sidebar nav a[href="../index.php"] {
+    background: rgba(2, 44, 34, 0.65) !important;
+    border: 1px solid rgba(110, 231, 183, 0.3) !important;
+    color: #ecfdf5 !important;
+}
+
+.wms-sidebar nav a:hover,
+.wms-sidebar nav a[href="../index.php"]:hover {
+    background: rgba(52, 211, 153, 0.18) !important;
+    color: #ffffff !important;
+}
+
+.wms-sidebar nav a.active {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35) !important;
+}
+
+.wms-sidebar nav a.logout {
+    color: #fca5a5 !important;
+}
 </style>
 
 <main class="main">

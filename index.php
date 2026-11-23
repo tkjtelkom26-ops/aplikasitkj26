@@ -1010,6 +1010,152 @@ body { background-color: #f1f5f9 !important; color: #1e293b !important; }
         margin-left: 0 !important;
     }
 }
+
+/* === TEMA ECO-FRIENDLY GEN Z (SOFT SAGE & BENTO UI) === */
+:root {
+    --eco-bg: #f2f7f4;
+    --eco-sidebar: #064e3b;
+    --eco-primary: #10b981;
+    --eco-accent: #84cc16;
+    --eco-text: #0f2922;
+    --eco-muted: #52796f;
+    --eco-border: #d8e8df;
+}
+
+body {
+    background-color: var(--eco-bg) !important;
+    background-image: radial-gradient(circle at top right, #dcfce7 0%, transparent 45%) !important;
+    color: var(--eco-text) !important;
+    font-family: "Plus Jakarta Sans", sans-serif !important;
+}
+
+/* Sidebar Deep Forest */
+.sidebar {
+    background: linear-gradient(180deg, #064e3b 0%, #022c22 100%) !important;
+    border-right: 1px solid rgba(167, 243, 208, 0.15) !important;
+    box-shadow: 6px 0 24px rgba(6, 78, 59, 0.12) !important;
+}
+
+.brand-box {
+    border-bottom: 1px solid rgba(167, 243, 208, 0.15) !important;
+}
+
+.brand-box div {
+    color: #ecfdf5 !important;
+    letter-spacing: 0.5px;
+}
+
+.brand-box span {
+    color: #34d399 !important;
+}
+
+.brand-box small {
+    color: #a7f3d0 !important;
+}
+
+.nav-menu a {
+    color: #d1fae5 !important;
+    border-radius: 14px !important;
+    padding: 11px 15px !important;
+    margin-bottom: 5px !important;
+    font-weight: 500 !important;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.nav-menu a i {
+    color: #6ee7b7 !important;
+}
+
+.nav-menu a:hover {
+    background: rgba(52, 211, 153, 0.16) !important;
+    color: #ffffff !important;
+    transform: translateX(4px);
+}
+
+.nav-menu a.active {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35) !important;
+}
+
+.nav-menu a.active i {
+    color: #ffffff !important;
+}
+
+/* Bento Cards & Panels */
+.card, .panel, [class*="stat-card"], .bg-white {
+    background-color: #ffffff !important;
+    border: 1px solid var(--eco-border) !important;
+    border-radius: 18px !important;
+    box-shadow: 0 8px 24px rgba(6, 78, 59, 0.04) !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(6, 78, 59, 0.08) !important;
+}
+
+/* Form & Input Modern */
+.form-control, .form-select, input, select, textarea {
+    background-color: #f8fbf9 !important;
+    border: 1.5px solid #cde0d5 !important;
+    border-radius: 12px !important;
+    color: var(--eco-text) !important;
+    padding: 10px 14px !important;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--eco-primary) !important;
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15) !important;
+    background-color: #ffffff !important;
+}
+
+/* Tombol Pill & Segar */
+.btn {
+    border-radius: 12px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.2px;
+    padding: 10px 18px !important;
+}
+
+.btn-primary, .btn-success {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+    border: none !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.28) !important;
+}
+
+.btn-warning, .btn-danger {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important;
+    border: none !important;
+    color: #ffffff !important;
+}
+
+/* Tabel Modern */
+table {
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    border-radius: 16px !important;
+    overflow: hidden !important;
+}
+
+.table thead th, table th {
+    background: #064e3b !important;
+    color: #ecfdf5 !important;
+    font-weight: 600 !important;
+    border: none !important;
+    padding: 14px !important;
+}
+
+table tbody tr:nth-child(even) td {
+    background-color: #f6faf8 !important;
+}
+
+table tbody tr:hover td {
+    background-color: #ecfdf5 !important;
+}
 </style>
 </head>
 <body>

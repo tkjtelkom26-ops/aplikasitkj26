@@ -148,6 +148,43 @@ button:hover {
         margin-bottom: 15px;
     }
 }
+
+/* === TEMA ECO-FRIENDLY GEN Z MODUL GUDANG === */
+body {
+    background: #f2f7f4 !important;
+    color: #0f2922 !important;
+    font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif !important;
+}
+.wms-sidebar {
+    background: linear-gradient(180deg, #064e3b 0%, #022c22 100%) !important;
+    box-shadow: 6px 0 24px rgba(6, 78, 59, 0.12) !important;
+}
+.wms-logo span { color: #34d399 !important; }
+.wms-subtitle { color: #a7f3d0 !important; }
+.wms-menu-title { color: #6ee7b7 !important; }
+.wms-sidebar nav a {
+    color: #d1fae5 !important;
+    border-radius: 14px !important;
+}
+.wms-sidebar nav a:hover,
+.wms-sidebar nav a.active {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35) !important;
+}
+.panel, .card {
+    border-radius: 18px !important;
+    border: 1px solid #d8e8df !important;
+    box-shadow: 0 8px 24px rgba(6, 78, 59, 0.04) !important;
+}
+th {
+    background: #064e3b !important;
+    color: #ecfdf5 !important;
+}
+button {
+    background: #10b981 !important;
+    border-radius: 12px !important;
+}
 </style>
 
 <aside class="wms-sidebar">

@@ -58,7 +58,7 @@ if (isset($_POST['pinjam_alat'])) {
 }
 
 // 2. Proses Pengembalian Alat oleh Admin / Toolman
-if (isset($_GET['kembali_id']) && $current_role === 'admin') {
+if (isset($_GET['kembali_id']) && in_array($current_role, ['admin', 'toolman'], true)) {
     try {
         $id_pinjam = (int) $_GET['kembali_id'];
 
@@ -349,7 +349,7 @@ $daftar_pinjam = $conn->query("SELECT * FROM peminjaman_lab ORDER BY id DESC LIM
     <div class="card-box p-4">
         <h6 class="fw-bold mono text-warning text-uppercase mb-3">Daftar Peminjaman Alat Lab</h6>
         <div class="table-responsive">
-            <table class="table table-dark table-hover align-middle mb-0">
+            <table class="table table-hover align-middle mb-0">
                 <thead>
                     <tr>
                         <th>Kode SKU</th>
@@ -359,7 +359,7 @@ $daftar_pinjam = $conn->query("SELECT * FROM peminjaman_lab ORDER BY id DESC LIM
                         <th>Kelas</th>
                         <th>Keperluan</th>
                         <th>Status</th>
-                        <?php if ($current_role === 'admin'): ?>
+                        <?php if (in_array($current_role, ['admin', 'toolman'], true)): ?>
                             <th class="text-end">Aksi Toolman/Admin</th>
                         <?php endif; ?>
                     </tr>
@@ -375,12 +375,12 @@ $daftar_pinjam = $conn->query("SELECT * FROM peminjaman_lab ORDER BY id DESC LIM
                         <td class="small"><?php echo htmlspecialchars($p['keperluan']); ?></td>
                         <td>
                             <?php if ($p['status_pinjam'] === 'dipinjam'): ?>
-                                <span class="badge bg-warning text-dark mono">Dipinjam</span>
+                                <span class="badge rounded-pill bg-warning-subtle text-warning-emphasis border border-warning-subtle mono">Dipinjam</span>
                             <?php else: ?>
-                                <span class="badge bg-success mono">Dikembalikan</span>
+                                <span class="badge rounded-pill bg-success-subtle text-success-emphasis border border-success-subtle mono">Dikembalikan</span>
                             <?php endif; ?>
                         </td>
-                        <?php if ($current_role === 'admin'): ?>
+                        <?php if (in_array($current_role, ['admin', 'toolman'], true)): ?>
                             <td class="text-end">
                                 <?php if ($p['status_pinjam'] === 'dipinjam'): ?>
                                     <a href="peminjaman.php?kembali_id=<?php echo $p['id']; ?>" class="btn btn-sm btn-success fw-semibold">Verifikasi Kembali</a>

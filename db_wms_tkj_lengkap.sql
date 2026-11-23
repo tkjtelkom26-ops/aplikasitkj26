@@ -28,10 +28,11 @@ CREATE TABLE `barang` (
   `nama_barang` varchar(100) COLLATE utf8mb4_general_ci NOT NULL,
   `kategori` varchar(50) COLLATE utf8mb4_general_ci NOT NULL,
   `stok` int NOT NULL DEFAULT '0',
-  `satuan` varchar(20) COLLATE utf8mb4_general_ci NOT NULL,
-  `kondisi` varchar(20) COLLATE utf8mb4_general_ci NOT NULL,
+  `satuan` varchar(20) COLLATE utf8mb4_general_ci DEFAULT 'Unit',
+  `kondisi` varchar(20) COLLATE utf8mb4_general_ci DEFAULT 'Baik',
   `rusak` int DEFAULT '0',
   `status_penanganan` varchar(50) COLLATE utf8mb4_general_ci DEFAULT 'aman',
+  `pelapor` varchar(150) COLLATE utf8mb4_general_ci DEFAULT 'Sistem',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -42,7 +43,7 @@ CREATE TABLE `barang` (
 
 LOCK TABLES `barang` WRITE;
 /*!40000 ALTER TABLE `barang` DISABLE KEYS */;
-INSERT INTO `barang` VALUES (2,'KBL-001','Kabel UTP Belden Cat6','Kabel & Konektor',10,'Box','Baik',1,'perlu_tindakan'),(5,'SSD-001','SSD V-GEN','Perangkat Laptop & komputer',12,'unit','Baik',0,'aman'),(6,'USB001','USB LAN','Perangkat Laptop & komputer',17,'unit','Baik',0,'aman'),(7,'kabel lan','lan','Perangkat Laptop & komputer',4,'unit','Baik',0,'aman');
+INSERT INTO `barang` VALUES (2,'KBL-001','Kabel UTP Belden Cat6','Kabel & Konektor',10,'Box','Baik',1,'perlu_tindakan','Sistem'),(5,'SSD-001','SSD V-GEN','Perangkat Laptop & komputer',12,'unit','Baik',0,'aman','Sistem'),(6,'USB001','USB LAN','Perangkat Laptop & komputer',17,'unit','Baik',0,'aman','Sistem'),(7,'kabel lan','lan','Perangkat Laptop & komputer',4,'unit','Baik',0,'aman','Sistem');
 /*!40000 ALTER TABLE `barang` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -189,7 +190,7 @@ CREATE TABLE `stock_opname` (
   KEY `fk_opname_verifikator` (`verified_by`),
   CONSTRAINT `fk_opname_pembuat` FOREIGN KEY (`created_by`) REFERENCES `pengguna` (`id`),
   CONSTRAINT `fk_opname_verifikator` FOREIGN KEY (`verified_by`) REFERENCES `pengguna` (`id`) ON DELETE SET NULL
-) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -307,4 +308,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-11-23 17:48:01
+-- Dump completed on 2026-11-23 17:50:13

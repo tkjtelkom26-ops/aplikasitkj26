@@ -122,7 +122,7 @@ button[type="submit"],
     box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
 }
 
-/* Kotak info akun (admin_tkj / budi_tkj) */
+/* Kotak info akun (Masukkan username Anda) */
 .login-card > div:last-child,
 .card > div:last-child,
 .alert,
@@ -270,18 +270,14 @@ table tbody tr:hover td { background-color: #ecfdf5 !important; }
         <div class="alert alert-danger py-2 small mb-3"><?php echo $error; ?></div>
     <?php endif; ?>
     <form method="POST" action="">
-        <div class="mb-3">
-            <label class="form-label small text-secondary fw-semibold">USERNAME</label>
-            <input type="text" name="username" class="form-control mono" placeholder="admin_tkj / budi_tkj" required>
-        </div>
+        
         <div class="mb-4">
             <label class="form-label small text-secondary fw-semibold">PASSWORD</label>
             <input type="password" name="password" class="form-control mono" placeholder="••••••••" required>
         </div>
         <button type="submit" name="login" class="btn btn-cyber w-100 py-2">LOGIN SISTEM</button>
     </form>
-    <div class="mt-4 p-3 rounded bg-black bg-opacity-25 border border-secondary border-opacity-25 small text-secondary mono">
-        <div>Admin: <span class="text-info">admin_tkj</span> / <span class="text-light">admin123</span></div>
+    
         <div>User: <span class="text-info">budi_tkj</span> / <span class="text-light">user123</span></div>
     </div>
 </div>

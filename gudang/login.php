@@ -96,7 +96,7 @@ body {
 }
 
 .logo span {
-    color: #2563eb;
+    color: #10b981;
 }
 
 .subtitle {
@@ -127,7 +127,7 @@ button {
     width: 100%;
     padding: 14px;
     margin-top: 25px;
-    background: #2563eb;
+    background: #10b981;
     border: none;
     border-radius: 7px;
     color: white;
@@ -318,7 +318,25 @@ button, button *, .btn, .btn * {
 .wms-sidebar nav a.logout {
     color: #fca5a5 !important;
 }
-</style>
+
+    /* === SERAGAMKAN LOGIN GUDANG KE ECO-FRIENDLY GEN Z === */
+    svg, .icon, [class*="shield"], [class*="logo"] i {
+        color: #10b981 !important;
+        fill: #10b981 !important;
+    }
+    input {
+        color: #0f2922 !important;
+        font-weight: 500 !important;
+    }
+    input::placeholder {
+        color: #64748b !important;
+        opacity: 1 !important;
+    }
+    .info-box span, .demo-box span, p span, div span[style*="color"] {
+        color: #059669 !important;
+        font-weight: 700 !important;
+    }
+    </style>
 </head>
 
 <body>

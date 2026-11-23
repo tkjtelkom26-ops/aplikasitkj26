@@ -185,6 +185,108 @@ button {
     background: #10b981 !important;
     border-radius: 12px !important;
 }
+
+/* === TEMA ECO-FRIENDLY GEN Z MODUL GUDANG (BENTO & SOFT SAGE) === */
+@import url("https://googleapis.com");
+
+body {
+    background-color: #f2f7f4 !important;
+    background-image: radial-gradient(circle at top right, #dcfce7 0%, transparent 50%), radial-gradient(circle at bottom left, #d1fae5 0%, transparent 45%) !important;
+    color: #0f2922 !important;
+    font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif !important;
+}
+
+.wms-sidebar {
+    background: linear-gradient(180deg, #064e3b 0%, #022c22 100%) !important;
+    border-right: 1px solid rgba(167, 243, 208, 0.15) !important;
+    box-shadow: 6px 0 24px rgba(6, 78, 59, 0.12) !important;
+}
+
+.wms-logo { color: #ecfdf5 !important; letter-spacing: 0.5px !important; }
+.wms-logo span { color: #34d399 !important; }
+.wms-subtitle { color: #a7f3d0 !important; }
+.wms-menu-title { color: #6ee7b7 !important; letter-spacing: 1.2px !important; }
+
+.wms-sidebar nav a {
+    color: #d1fae5 !important;
+    border-radius: 14px !important;
+    padding: 11px 14px !important;
+    font-weight: 500 !important;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.wms-sidebar nav a:hover {
+    background: rgba(52, 211, 153, 0.16) !important;
+    color: #ffffff !important;
+    transform: translateX(4px);
+}
+
+.wms-sidebar nav a.active {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35) !important;
+}
+
+.wms-sidebar nav a.logout { color: #fca5a5 !important; }
+
+.panel, .card, .stat-card, .box, .widget, [class*="card"] {
+    background-color: #ffffff !important;
+    border: 1px solid #d8e8df !important;
+    border-radius: 20px !important;
+    box-shadow: 0 8px 24px rgba(6, 78, 59, 0.05) !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.panel:hover, .card:hover, .stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(6, 78, 59, 0.09) !important;
+}
+
+h1, h2, h3, .page-title, .header-title {
+    color: #064e3b !important;
+    font-weight: 800 !important;
+}
+
+input, select, textarea {
+    background-color: #f8fbf9 !important;
+    border: 1.5px solid #cde0d5 !important;
+    border-radius: 12px !important;
+    color: #0f2922 !important;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #10b981 !important;
+    outline: none !important;
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15) !important;
+    background-color: #ffffff !important;
+}
+
+button, .btn, a.btn {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 12px !important;
+    font-weight: 600 !important;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25) !important;
+}
+
+table {
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    border-radius: 16px !important;
+    overflow: hidden !important;
+    background: #ffffff !important;
+}
+
+th {
+    background: #064e3b !important;
+    color: #ecfdf5 !important;
+    font-weight: 600 !important;
+}
+
+tr:nth-child(even) td { background-color: #f6faf8 !important; }
+tr:hover td { background-color: #ecfdf5 !important; }
 </style>
 
 <aside class="wms-sidebar">

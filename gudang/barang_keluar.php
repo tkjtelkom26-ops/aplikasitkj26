@@ -312,6 +312,50 @@ th {
 
 tr:nth-child(even) td { background-color: #f6faf8 !important; }
 tr:hover td { background-color: #ecfdf5 !important; }
+
+/* === FIX KOTAK UTAMA MENJADI KARTU PUTIH BENTO UI === */
+.container, .wrapper, .content, .main-content, .form-container, .box, .panel, .card {
+    background-color: #ffffff !important;
+    background: #ffffff !important;
+    color: #0f2922 !important;
+    border: 1px solid #d8e8df !important;
+    border-radius: 20px !important;
+    box-shadow: 0 10px 30px rgba(6, 78, 59, 0.06) !important;
+}
+
+.main {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+label, p, span, td, li, small {
+    color: #1e3a2f !important;
+}
+
+.wms-sidebar, .wms-sidebar * {
+    color: inherit;
+}
+.wms-sidebar .wms-logo { color: #ecfdf5 !important; }
+.wms-sidebar .wms-logo span { color: #34d399 !important; }
+.wms-sidebar .wms-subtitle { color: #a7f3d0 !important; }
+.wms-sidebar .wms-menu-title { color: #6ee7b7 !important; }
+.wms-sidebar nav a { color: #d1fae5 !important; }
+.wms-sidebar nav a.active, .wms-sidebar nav a:hover { color: #ffffff !important; }
+.wms-sidebar nav a.logout { color: #fca5a5 !important; }
+
+a[href*="dashboard"], a[href*="index"], .back-link {
+    color: #059669 !important;
+    font-weight: 600 !important;
+}
+
+th, th * {
+    color: #ecfdf5 !important;
+}
+
+button, button *, .btn, .btn * {
+    color: #ffffff !important;
+}
 </style>
 
 <div class="container">

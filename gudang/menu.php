@@ -162,6 +162,7 @@ button:hover {
     <div class="wms-menu-title">MENU UTAMA</div>
 
     <nav>
+        <a href="../index.php" style="background:#0f172a;border:1px solid #334155;margin-bottom:6px;">⬅ Portal Utama</a>
         <a class="<?= menuAktif('dashboard.php', $halamanAktif) ?>"
            href="dashboard.php">▦ Dashboard</a>
 
@@ -190,6 +191,6 @@ button:hover {
                href="manajemen_pengguna.php">♙ Manajemen Pengguna</a>
         <?php endif; ?>
 
-        <a class="logout" href="logout.php">↪ Logout</a>
+        <a class="logout" href="../logout.php">↪ Logout</a>
     </nav>
 </aside>

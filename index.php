@@ -982,6 +982,7 @@ table tbody td .badge.bg-danger {
         <li><a href="index.php" class="<?php echo empty($_GET['filter']) ? 'active' : ''; ?>"><i class="bi bi-grid-1x2-fill"></i> Command Center</a></li>
         <li><a href="riwayat.php"><i class="bi bi-clock-history"></i> Riwayat & Log Detail</a></li>
         <li><a href="peminjaman.php"><i class="bi bi-arrow-left-right"></i> Peminjaman Lab</a></li>
+        <li><a href="gudang/dashboard.php"><i class="bi bi-box-seam"></i> Modul Gudang</a></li>
         <li><a href="index.php?filter=perlu_tindakan" class="<?php echo (($_GET['filter'] ?? '') === 'perlu_tindakan') ? 'active' : ''; ?>"><i class="bi bi-exclamation-octagon"></i> Perlu Tindakan</a></li>
         <li><a href="index.php?filter=selesai" class="<?php echo (($_GET['filter'] ?? '') === 'selesai') ? 'active' : ''; ?>"><i class="bi bi-check2-circle"></i> Selesai Ditangani</a></li>
         <li><a href="logout.php" class="text-danger"><i class="bi bi-box-arrow-right text-danger"></i> Logout</a></li>

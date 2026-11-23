@@ -262,7 +262,7 @@ table tbody tr:hover td { background-color: #ecfdf5 !important; }
 <body>
 <div class="login-card">
     <div class="text-center mb-4">
-        <i class="bi bi-shield-lock-fill text-info fs-1"></i>
+        <i class="bi bi-shield-lock-fill text-success fs-1"></i>
         <h4 class="fw-bold mono text-white mt-2">WMS TKJ PORTAL</h4>
         <small class="text-secondary mono">WAREHOUSE MANAGEMENT SYSTEM</small>
     </div>
@@ -270,6 +270,10 @@ table tbody tr:hover td { background-color: #ecfdf5 !important; }
         <div class="alert alert-danger py-2 small mb-3"><?php echo $error; ?></div>
     <?php endif; ?>
     <form method="POST" action="">
+        <div class="mb-3">
+            <label class="form-label small text-secondary fw-semibold">USERNAME</label>
+            <input type="text" name="username" class="form-control mono" placeholder="Masukkan username" required autofocus>
+        </div>
         
         <div class="mb-4">
             <label class="form-label small text-secondary fw-semibold">PASSWORD</label>
@@ -277,9 +281,6 @@ table tbody tr:hover td { background-color: #ecfdf5 !important; }
         </div>
         <button type="submit" name="login" class="btn btn-cyber w-100 py-2">LOGIN SISTEM</button>
     </form>
-    
-        <div>User: <span class="text-info">budi_tkj</span> / <span class="text-light">user123</span></div>
-    </div>
 </div>
 </body>
 </html>

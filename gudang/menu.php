@@ -416,6 +416,5 @@ button, button *, .btn, .btn * {
                href="manajemen_pengguna.php">♙ Manajemen Pengguna</a>
         <?php endif; ?>
 
-        <a class="logout" href="../logout.php">↪ Logout</a>
     </nav>
 </aside>

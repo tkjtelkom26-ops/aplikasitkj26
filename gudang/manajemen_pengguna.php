@@ -1,0 +1,311 @@
+<?php
+require_once 'admin.php';
+require_once 'koneksi.php';
+
+$pesan = '';
+
+function e($nilai) {
+    return htmlspecialchars((string)$nilai, ENT_QUOTES, 'UTF-8');
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $nama = trim($_POST['nama'] ?? '');
+    $username = trim($_POST['username'] ?? '');
+    $password = $_POST['password'] ?? '';
+    $role = $_POST['role'] ?? 'petugas';
+
+    if ($nama === '' || $username === '' || $password === '') {
+        $pesan = 'Semua kolom wajib diisi.';
+    } elseif (!in_array($role, ['admin', 'petugas'], true)) {
+        $pesan = 'Role tidak valid.';
+    } elseif (strlen($password) < 12) {
+        $pesan = 'Password minimal 12 karakter.';
+    } else {
+        $hash = password_hash($password, PASSWORD_DEFAULT);
+
+        $stmt = $koneksi->prepare(
+            "INSERT INTO pengguna (nama, username, password, role)
+             VALUES (?, ?, ?, ?)"
+        );
+
+        $stmt->bind_param('ssss', $nama, $username, $hash, $role);
+
+        if ($stmt->execute()) {
+            $pesan = 'Pengguna berhasil ditambahkan.';
+        } else {
+            $pesan = 'Gagal menambahkan pengguna. Username mungkin sudah digunakan.';
+        }
+
+        $stmt->close();
+    }
+}
+
+$result = $koneksi->query(
+    "SELECT id, nama, username, role, tanggal_dibuat
+     FROM pengguna ORDER BY id DESC"
+);
+?>
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manajemen Pengguna</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0b1020;
+    color: #e2e8f0;
+    margin: 0;
+    padding: 25px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 20px auto;
+}
+
+.header {
+    margin-bottom: 25px;
+}
+
+.header h1 {
+    color: #ffffff;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.header p {
+    color: #94a3b8;
+    margin: 0;
+}
+
+.card {
+    background: #111a31;
+    border: 1px solid #253252;
+    padding: 25px;
+    border-radius: 14px;
+    margin-bottom: 22px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.card h2 {
+    color: #ffffff;
+    font-size: 19px;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    color: #cbd5e1;
+    font-weight: bold;
+    margin-top: 15px;
+    margin-bottom: 7px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 13px;
+    background: #0b1020;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 14px;
+    outline: none;
+}
+
+input:focus,
+select:focus {
+    border-color: #8b5cf6;
+    box-shadow: 0 0 0 2px rgba(139,92,246,0.15);
+}
+
+select option {
+    background: #111a31;
+    color: white;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 22px;
+    background: linear-gradient(135deg, #7c3aed, #4f46e5);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+.pesan {
+    background: #172554;
+    color: #bfdbfe;
+    border: 1px solid #1d4ed8;
+    padding: 13px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+}
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th {
+    background: #1e293b;
+    color: #a5b4fc;
+    padding: 14px;
+    text-align: left;
+    font-size: 13px;
+}
+
+td {
+    padding: 14px;
+    border-bottom: 1px solid #253252;
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+tr:hover td {
+    background: #17233d;
+}
+
+.role {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.role-admin {
+    background: #312e81;
+    color: #c4b5fd;
+}
+
+.role-petugas {
+    background: #164e63;
+    color: #a5f3fc;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    .card {
+        padding: 17px;
+    }
+
+    .header h1 {
+        font-size: 23px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<?php include 'menu.php'; ?>
+
+<main class="main">
+<div class="container">
+
+    <div class="header">
+        <h1>Manajemen Pengguna</h1>
+        <p>Kelola akun admin dan petugas gudang TKJ.</p>
+    </div>
+
+    <div class="card">
+        <h2>Tambah Pengguna</h2>
+
+        <?php if ($pesan !== ''): ?>
+            <div class="pesan"><?= e($pesan) ?></div>
+        <?php endif; ?>
+
+        <form method="POST">
+            <label>Nama Lengkap</label>
+            <input type="text" name="nama"
+                   required maxlength="100"
+                   placeholder="Masukkan nama lengkap">
+
+            <label>Username</label>
+            <input type="text" name="username"
+                   required maxlength="50"
+                   placeholder="Masukkan username">
+
+            <label>Password (minimal 12 karakter)</label>
+            <input type="password" name="password"
+                   required minlength="12"
+                   placeholder="Masukkan password">
+
+            <label>Role Pengguna</label>
+            <select name="role" required>
+                <option value="petugas">Petugas</option>
+                <option value="admin">Admin</option>
+            </select>
+
+            <button type="submit">+ Tambah Pengguna</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Daftar Pengguna</h2>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nama</th>
+                        <th>Username</th>
+                        <th>Role</th>
+                        <th>Tanggal Dibuat</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                <?php while ($row = $result->fetch_assoc()): ?>
+                    <tr>
+                        <td><?= (int)$row['id'] ?></td>
+                        <td><?= e($row['nama']) ?></td>
+                        <td><?= e($row['username']) ?></td>
+                        <td>
+                            <span class="role <?= $row['role'] === 'admin' ? 'role-admin' : 'role-petugas' ?>">
+                                <?= e($row['role']) ?>
+                            </span>
+                        </td>
+                        <td><?= e($row['tanggal_dibuat'] ?? '') ?></td>
+                    </tr>
+                <?php endwhile; ?>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+</main>
+
+</body>
+</html>

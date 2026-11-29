@@ -1246,7 +1246,7 @@ table tbody tr:hover td {
         <div class="col-lg-6">
             <div class="glass-panel p-4 h-100">
                 <h6 class="fw-bold mono text-info text-uppercase mb-3"><i class="bi bi-box-arrow-in-down me-2"></i>Form Laporan Barang Masuk</h6>
-                <form method="POST" action="">
+                <form method="POST" action="proses_simpan.php">
                     <div class="row g-2 mb-3">
                         <div class="col-md-6">
                             <label class="form-label small text-secondary">NAMA PELAPOR (Bisa Diganti)</label>
@@ -1473,6 +1473,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 });
 </script>
+<?php include 'wms-drawer.inc.php'; ?>
 </body>
 </html>
 <?php $conn->close(); ?>

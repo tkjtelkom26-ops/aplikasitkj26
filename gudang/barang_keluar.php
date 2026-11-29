@@ -1,26 +1,19 @@
-
 <?php
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 require_once 'koneksi.php';
 
 $pesan = '';
+$ok = false;
 
 if (isset($_GET['success'])) {
     $pesan = 'Transaksi barang keluar berhasil disimpan!';
+    $ok = true;
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-    $barang_id = filter_var(
-        $_POST['barang_id'] ?? '',
-        FILTER_VALIDATE_INT
-    );
-
-    $jumlah = filter_var(
-        $_POST['jumlah'] ?? '',
-        FILTER_VALIDATE_INT
-    );
-
+    $barang_id = filter_var($_POST['barang_id'] ?? '', FILTER_VALIDATE_INT);
+    $jumlah    = filter_var($_POST['jumlah'] ?? '', FILTER_VALIDATE_INT);
     $keterangan = trim($_POST['keterangan'] ?? '');
 
     if (
@@ -35,13 +28,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $koneksi->begin_transaction();
 
             $cek = $koneksi->prepare(
-                "SELECT stok FROM barang
-                 WHERE id = ? FOR UPDATE"
+                "SELECT stok FROM barang WHERE id = ? FOR UPDATE"
             );
-
             $cek->bind_param("i", $barang_id);
             $cek->execute();
-
             $hasil = $cek->get_result();
             $data = $hasil->fetch_assoc();
             $cek->close();
@@ -55,11 +45,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
 
             $update = $koneksi->prepare(
-                "UPDATE barang
-                 SET stok = stok - ?
-                 WHERE id = ?"
+                "UPDATE barang SET stok = stok - ? WHERE id = ?"
             );
-
             $update->bind_param("ii", $jumlah, $barang_id);
             $update->execute();
             $update->close();
@@ -69,14 +56,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 (barang_id, jenis, jumlah, keterangan)
                 VALUES (?, 'keluar', ?, ?)"
             );
-
-            $insert->bind_param(
-                "iis",
-                $barang_id,
-                $jumlah,
-                $keterangan
-            );
-
+            $insert->bind_param("iis", $barang_id, $jumlah, $keterangan);
             $insert->execute();
             $insert->close();
 
@@ -86,7 +66,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             exit;
 
         } catch (Throwable $e) {
-
             $koneksi->rollback();
             $pesan = $e->getMessage();
         }
@@ -98,372 +77,97 @@ $daftar_barang = $koneksi->query(
      FROM barang ORDER BY nama_barang ASC"
 );
 ?>
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
 <title>Barang Keluar - Warehouse TKJ</title>
-
 <style>
-* {
-    box-sizing: border-box;
-}
-
-body {
-    font-family: Arial, sans-serif;
-    background: #0b1020 !important;
-    color: #e5e7eb !important;
-}
-
-.container {
-    max-width: 700px;
-    margin: 35px auto;
-    padding: 30px;
-    background: #151f36;
-    border: 1px solid #293754;
-    border-radius: 14px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-}
-
-h1 {
-    color: #ffffff;
-    font-size: 27px;
-    margin-top: 0;
-}
-
-.subtitle {
-    color: #94a3b8;
-    margin-bottom: 22px;
-}
-
-.kembali {
-    display: inline-block;
-    color: #a5b4fc;
-    text-decoration: none;
-    margin-bottom: 15px;
-}
-
-.kembali:hover {
-    color: white;
-}
-
-label {
-    display: block;
-    margin-top: 20px;
-    margin-bottom: 9px;
-    color: #cbd5e1;
-    font-weight: bold;
-}
-
-input, select, textarea {
-    width: 100%;
-    padding: 13px;
-    background: #0b1428;
-    color: #e5e7eb;
-    border: 1px solid #394967;
-    border-radius: 8px;
-    font-size: 14px;
-}
-
-select option {
-    background: #151f36;
-    color: white;
-}
-
-input:focus, select:focus, textarea:focus {
-    outline: none;
-    border-color: #7564f5;
-    box-shadow: 0 0 0 2px rgba(117,100,245,0.15);
-}
-
-textarea {
-    min-height: 110px;
-    resize: vertical;
-}
-
-.btn-simpan {
-    width: 100%;
-    background: linear-gradient(100deg, #5145cd, #7564f5);
-    color: white;
-    border: none;
-    padding: 14px;
-    margin-top: 25px;
-    border-radius: 8px;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.btn-simpan:hover {
-    opacity: 0.85;
-}
-
-.pesan {
-    background: #202e4b;
-    color: #c7d2fe;
-    border: 1px solid #394967;
-    padding: 13px;
-    border-radius: 8px;
-    margin: 15px 0;
-    line-height: 1.5;
-}
-
-@media(max-width: 700px) {
-    .container {
-        margin: 20px 10px;
-        padding: 20px;
-    }
-}
+.form-title{margin:0 0 6px;text-align:center;font-size:20px;font-weight:800;color:#064e3b}
+.pesan{background:#d1fae5;color:#065f46;border:1px solid #a7f3d0;padding:12px 16px;border-radius:12px;margin:12px 0 0;line-height:1.5;font-size:14px;font-weight:600}
+.pesan.err{background:#fee2e2;color:#b91c1c;border-color:#fca5a5}
+.lbl{display:block;font-weight:700;font-size:14px;margin:18px 0 8px;color:#064e3b}
+.fld{width:100%;border:1.5px solid #cde0d5;border-radius:12px;padding:12px 16px;font:inherit;font-size:14px;background:#f8fbf9;color:#0f2922;outline:none}
+.fld:focus{border-color:#10b981;background:#fff;box-shadow:0 0 0 4px rgba(16,185,129,.15)}
+textarea.fld{min-height:100px;resize:vertical}
+.simpan{margin-top:24px;width:100%;border:0;border-radius:999px;padding:14px;font:inherit;font-weight:700;font-size:15px;color:#fff;cursor:pointer;background:linear-gradient(90deg,#10b981,#059669);box-shadow:0 8px 18px rgba(16,185,129,.35)}
+.simpan:hover{filter:brightness(1.06)}
+.band{background:linear-gradient(120deg,#10b981,#059669);color:#fff;margin:34px 0 0;padding:26px 28px 66px;border-radius:6px}
+.band h2{margin:0;font-size:22px;font-weight:600;color:#fff}
+.band p{margin:8px 0 0;font-size:15px;color:#fff}
+.menu-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:-42px 16px 0}
+.menu-item{background:#fff;border:1px solid #d8e8df;border-radius:16px;padding:16px;box-shadow:0 6px 18px rgba(6,78,59,.1);display:flex;flex-direction:column;gap:6px;min-height:118px;text-decoration:none}
+.menu-item i{font-size:28px;font-style:normal}
+.menu-item b{font-size:15px;color:#064e3b}
+.menu-item em{font-style:normal;font-size:12px;color:#5b7a6c}
+.menu-item u{margin-top:auto;align-self:flex-start;text-decoration:none;background:linear-gradient(90deg,#10b981,#059669);color:#fff;border-radius:999px;padding:6px 18px;font-size:12px;font-weight:700}
+@media (max-width:720px){.menu-grid{grid-template-columns:repeat(2,1fr);margin:-42px 8px 0}}
 </style>
 </head>
-
 <body>
 
 <?php include 'menu.php'; ?>
 
-<style>
-body {
-    background: #0b1020 !important;
-    color: #e5e7eb !important;
-}
+<main class="wms-wrap">
 
-.wms-sidebar {
-    background: #111a31 !important;
-    border-right: 1px solid #293754 !important;
-}
+  <section class="wms-hero">
+    <div>
+      <h1>BARANG KELUAR</h1>
+      <p>Warehouse Management System TKJ<b>Catat pengeluaran stok dengan cepat</b></p>
+    </div>
+    <div class="art">📤</div>
+  </section>
 
-/* === TEMA ECO-FRIENDLY GEN Z (DATA BARANG & MANAJEMEN BARANG) === */
-body {
-    background-color: #f2f7f4 !important;
-    background-image: radial-gradient(circle at top right, #dcfce7 0%, transparent 50%), radial-gradient(circle at bottom left, #d1fae5 0%, transparent 45%) !important;
-    color: #0f2922 !important;
-    font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif !important;
-}
+  <nav class="wms-short">
+    <a href="dashboard.php"><i>▦</i>Dashboard</a>
+    <a href="index.php"><i>▤</i>Data Barang</a>
+    <a href="barang_masuk.php"><i>📥</i>Barang Masuk</a>
+    <a href="barang_keluar.php" class="on"><i>📤</i>Barang Keluar</a>
+  </nav>
 
-.panel, .card, .box, .form-box, .table-box, [class*="card"], [class*="panel"] {
-    background-color: #ffffff !important;
-    border: 1px solid #d8e8df !important;
-    border-radius: 20px !important;
-    box-shadow: 0 8px 24px rgba(6, 78, 59, 0.05) !important;
-}
-
-h1, h2, h3, .page-title, .header-title {
-    color: #064e3b !important;
-    font-weight: 800 !important;
-}
-
-input, select, textarea {
-    background-color: #f8fbf9 !important;
-    border: 1.5px solid #cde0d5 !important;
-    border-radius: 12px !important;
-    color: #0f2922 !important;
-    padding: 10px 14px !important;
-}
-
-input:focus, select:focus, textarea:focus {
-    border-color: #10b981 !important;
-    outline: none !important;
-    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15) !important;
-    background-color: #ffffff !important;
-}
-
-button, .btn, input[type="submit"] {
-    background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
-    color: #ffffff !important;
-    border: none !important;
-    border-radius: 12px !important;
-    font-weight: 600 !important;
-    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25) !important;
-    cursor: pointer !important;
-}
-
-a[href*="hapus"], .btn-danger, .btn-delete {
-    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important;
-    color: #ffffff !important;
-    border-radius: 10px !important;
-    padding: 6px 12px !important;
-    text-decoration: none !important;
-}
-
-a[href*="edit"], .btn-warning, .btn-edit {
-    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important;
-    color: #ffffff !important;
-    border-radius: 10px !important;
-    padding: 6px 12px !important;
-    text-decoration: none !important;
-}
-
-table {
-    border-collapse: separate !important;
-    border-spacing: 0 !important;
-    border-radius: 16px !important;
-    overflow: hidden !important;
-    background: #ffffff !important;
-}
-
-th {
-    background: #064e3b !important;
-    color: #ecfdf5 !important;
-    font-weight: 600 !important;
-}
-
-tr:nth-child(even) td { background-color: #f6faf8 !important; }
-tr:hover td { background-color: #ecfdf5 !important; }
-
-/* === FIX KOTAK UTAMA MENJADI KARTU PUTIH BENTO UI === */
-.container, .wrapper, .content, .main-content, .form-container, .box, .panel, .card {
-    background-color: #ffffff !important;
-    background: #ffffff !important;
-    color: #0f2922 !important;
-    border: 1px solid #d8e8df !important;
-    border-radius: 20px !important;
-    box-shadow: 0 10px 30px rgba(6, 78, 59, 0.06) !important;
-}
-
-.main {
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-}
-
-label, p, span, td, li, small {
-    color: #1e3a2f !important;
-}
-
-.wms-sidebar, .wms-sidebar * {
-    color: inherit;
-}
-.wms-sidebar .wms-logo { color: #ecfdf5 !important; }
-.wms-sidebar .wms-logo span { color: #34d399 !important; }
-.wms-sidebar .wms-subtitle { color: #a7f3d0 !important; }
-.wms-sidebar .wms-menu-title { color: #6ee7b7 !important; }
-.wms-sidebar nav a { color: #d1fae5 !important; }
-.wms-sidebar nav a.active, .wms-sidebar nav a:hover { color: #ffffff !important; }
-.wms-sidebar nav a.logout { color: #fca5a5 !important; }
-
-a[href*="dashboard"], a[href*="index"], .back-link {
-    color: #059669 !important;
-    font-weight: 600 !important;
-}
-
-th, th * {
-    color: #ecfdf5 !important;
-}
-
-button, button *, .btn, .btn * {
-    color: #ffffff !important;
-}
-
-/* === FIX SIDEBAR HIJAU HUTAN SERAGAM (FOTO 2) === */
-.wms-sidebar, aside.wms-sidebar {
-    background: linear-gradient(180deg, #064e3b 0%, #022c22 100%) !important;
-    background-color: #064e3b !important;
-    border-right: 1px solid rgba(167, 243, 208, 0.15) !important;
-}
-
-.wms-sidebar .wms-logo { color: #ecfdf5 !important; }
-.wms-sidebar .wms-logo span { color: #34d399 !important; }
-.wms-sidebar .wms-subtitle { color: #a7f3d0 !important; }
-.wms-sidebar .wms-menu-title { color: #6ee7b7 !important; }
-
-.wms-sidebar nav a {
-    background: transparent !important;
-    color: #d1fae5 !important;
-    border: none !important;
-    border-radius: 14px !important;
-}
-
-.wms-sidebar nav a[href="../index.php"] {
-    background: rgba(2, 44, 34, 0.65) !important;
-    border: 1px solid rgba(110, 231, 183, 0.3) !important;
-    color: #ecfdf5 !important;
-}
-
-.wms-sidebar nav a:hover,
-.wms-sidebar nav a[href="../index.php"]:hover {
-    background: rgba(52, 211, 153, 0.18) !important;
-    color: #ffffff !important;
-}
-
-.wms-sidebar nav a.active {
-    background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
-    color: #ffffff !important;
-    font-weight: 700 !important;
-    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35) !important;
-}
-
-.wms-sidebar nav a.logout {
-    color: #fca5a5 !important;
-}
-</style>
-
-<div class="container">
-
-    <h1>📤 Barang Keluar</h1>
-
-    <p class="subtitle">
-        Warehouse Management System TKJ
-    </p>
-
-    <a href="dashboard.php" class="kembali">
-        ← Kembali ke Dashboard
-    </a>
+  <section class="wms-box">
+    <h2 class="form-title">Form Barang Keluar</h2>
 
     <?php if ($pesan !== ''): ?>
-        <div class="pesan">
-            <?= htmlspecialchars($pesan) ?>
-        </div>
+        <div class="pesan <?= $ok ? '' : 'err' ?>"><?= htmlspecialchars($pesan) ?></div>
     <?php endif; ?>
 
     <form method="POST">
+      <label class="lbl" for="barang_id">Pilih Barang</label>
+      <select class="fld" id="barang_id" name="barang_id" required>
+        <option value="">-- Pilih Barang --</option>
+        <?php while ($item = $daftar_barang->fetch_assoc()): ?>
+          <option value="<?= (int)$item['id'] ?>">
+            <?= htmlspecialchars($item['kode_barang']) ?> -
+            <?= htmlspecialchars($item['nama_barang']) ?>
+            (Stok: <?= (int)$item['stok'] ?> <?= htmlspecialchars($item['satuan']) ?>)
+          </option>
+        <?php endwhile; ?>
+      </select>
 
-        <label>Pilih Barang</label>
+      <label class="lbl" for="jumlah">Jumlah Barang Keluar</label>
+      <input class="fld" id="jumlah" type="number" name="jumlah" min="1" placeholder="Masukkan jumlah barang" required>
 
-        <select name="barang_id" required>
-            <option value="">-- Pilih Barang --</option>
+      <label class="lbl" for="keterangan">Keterangan</label>
+      <textarea class="fld" id="keterangan" name="keterangan" maxlength="255" placeholder="Contoh: Peminjaman untuk praktik siswa"></textarea>
 
-            <?php while ($item = $daftar_barang->fetch_assoc()): ?>
-
-                <option value="<?= (int)$item['id'] ?>">
-                    <?= htmlspecialchars($item['kode_barang']) ?>
-                    -
-                    <?= htmlspecialchars($item['nama_barang']) ?>
-                    (Stok: <?= (int)$item['stok'] ?>
-                    <?= htmlspecialchars($item['satuan']) ?>)
-                </option>
-
-            <?php endwhile; ?>
-
-        </select>
-
-        <label>Jumlah Barang Keluar</label>
-
-        <input
-            type="number"
-            name="jumlah"
-            min="1"
-            placeholder="Masukkan jumlah barang"
-            required
-        >
-
-        <label>Keterangan</label>
-
-        <textarea
-            name="keterangan"
-            maxlength="255"
-            placeholder="Contoh: Peminjaman untuk praktik siswa"
-        ></textarea>
-
-        <button type="submit" class="btn-simpan">
-            Simpan Barang Keluar
-        </button>
-
+      <button type="submit" class="simpan">Simpan Barang Keluar</button>
     </form>
+  </section>
 
-</div>
+  <section class="band">
+    <h2>MENU LAINNYA</h2>
+    <p>Kelola barang rusak, stok opname, dan laporan.</p>
+  </section>
+  <div class="menu-grid">
+    <a class="menu-item" href="barang_rusak.php"><i>⚠️</i><b>Barang Rusak</b><em>Catat barang rusak</em><u>BUKA</u></a>
+    <a class="menu-item" href="stock_opname.php"><i>📋</i><b>Stock Opname</b><em>Cocokkan stok fisik</em><u>BUKA</u></a>
+    <a class="menu-item" href="riwayat.php"><i>🧾</i><b>Riwayat</b><em>Semua transaksi</em><u>BUKA</u></a>
+    <a class="menu-item" href="laporan.php"><i>📊</i><b>Laporan</b><em>Rekap stok</em><u>BUKA</u></a>
+  </div>
+
+</main>
 
 </body>
 </html>

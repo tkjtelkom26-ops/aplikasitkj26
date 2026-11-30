@@ -61,6 +61,20 @@ $result = $koneksi->query($sql);
       <a href="tambah_barang.php" class="btn-tambah">+ Tambah Barang</a>
     </div>
 
+    <?php if (isset($_GET["deleted"])): ?>
+      <div style="background:#dcfce7;color:#065f46;border:1px solid #10b981;padding:12px 16px;border-radius:12px;margin-bottom:16px;font-size:14px;font-weight:700;">
+        ✅ Data barang berhasil dihapus.
+      </div>
+    <?php elseif (($_GET["error"] ?? "") === "relasi"): ?>
+      <div style="background:#fee2e2;color:#991b1b;border:1px solid #ef4444;padding:12px 16px;border-radius:12px;margin-bottom:16px;font-size:14px;font-weight:700;">
+        ⚠️ Gagal menghapus: Barang tidak dapat dihapus karena masih tercatat dalam riwayat transaksi atau stock opname.
+      </div>
+    <?php elseif (isset($_GET["error"])): ?>
+      <div style="background:#fef3c7;color:#92400e;border:1px solid #f59e0b;padding:12px 16px;border-radius:12px;margin-bottom:16px;font-size:14px;font-weight:700;">
+        ⚠️ Terjadi kesalahan saat memproses penghapusan data barang.
+      </div>
+    <?php endif; ?>
+
     <div class="tbl">
       <table>
         <thead>

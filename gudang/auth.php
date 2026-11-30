@@ -3,16 +3,16 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
     session_start();
 }
 
-// Pastikan user memiliki sesi login yang valid
-if (empty($_SESSION['user_id']) || !is_numeric($_SESSION['user_id'])) {
+// Jika belum login di portal utama maupun modul gudang, arahkan ke login
+if (empty($_SESSION['username']) && empty($_SESSION['user_id'])) {
     header("Location: ../login.php");
     exit;
 }
 
-// Set nama tampilan dari sesi portal utama jika tersedia
+// Sinkronisasi nama tampilan
 $_SESSION['nama'] = $_SESSION['nama_lengkap'] ?? $_SESSION['username'] ?? 'User';
 
-// Fungsi tambahan untuk membatasi akses halaman khusus admin (misal: manajemen_pengguna.php)
+// Pembatasan akses khusus admin
 function wajib_admin() {
     if (($_SESSION['role'] ?? '') !== 'admin') {
         http_response_code(403);

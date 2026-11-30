@@ -1230,6 +1230,8 @@ table tbody tr:hover td {
                 elseif ($_GET['status'] == 'sukses_rusak') echo "Laporan barang rusak/keluar tercatat; stok diperbarui & menunggu tindak lanjut.";
                 elseif ($_GET['status'] == 'sukses_selesai') echo "Tindak lanjut barang telah ditandai SELESAI oleh admin/toolman.";
                 elseif ($_GET['status'] == 'sukses_akun') echo "Data siswa/pegawai baru beserta role berhasil ditambahkan.";
+                elseif ($_GET['status'] == 'sukses_hapus') echo "Barang berhasil dihapus dari inventaris.";
+                elseif ($_GET['status'] == 'gagal_hapus') echo "Barang tidak bisa dihapus karena sudah punya riwayat transaksi, laporan, atau stock opname.";
             ?>
             <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert"></button>
         </div>
@@ -1246,7 +1248,7 @@ table tbody tr:hover td {
         <div class="col-lg-6">
             <div class="glass-panel p-4 h-100">
                 <h6 class="fw-bold mono text-info text-uppercase mb-3"><i class="bi bi-box-arrow-in-down me-2"></i>Form Laporan Barang Masuk</h6>
-                <form method="POST" action="proses_simpan.php">
+                <form method="POST" action="">
                     <div class="row g-2 mb-3">
                         <div class="col-md-6">
                             <label class="form-label small text-secondary">NAMA PELAPOR (Bisa Diganti)</label>

@@ -1,6 +1,7 @@
 <?php
 // 1. Panggil koneksi database
 include 'koneksi.php';
+$koneksi = $conn;
 
 // ==========================================
 // PROSES SIMPAN BARANG MASUK

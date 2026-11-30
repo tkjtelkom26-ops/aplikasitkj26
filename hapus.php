@@ -9,6 +9,7 @@ if (!isset($_SESSION['username']) || ($_SESSION['role'] ?? '') !== 'admin') {
 $nama_lengkap = $_SESSION['nama_lengkap'] ?? 'Admin';
 $kelas_user   = $_SESSION['kelas'] ?? 'TKJ Division';
 $id = isset($_GET['id']) ? (int) $_GET['id'] : 0;
+$status = 'sukses_hapus';
 
 if ($id > 0) {
     $cek = $conn->prepare("SELECT kode_barang, nama_barang FROM barang WHERE id = ?");
@@ -18,20 +19,26 @@ if ($id > 0) {
     $cek->close();
 
     if ($brg) {
-        $del = $conn->prepare("DELETE FROM barang WHERE id = ?");
-        $del->bind_param("i", $id);
-        $del->execute();
-        $del->close();
+        try {
+            $del = $conn->prepare("DELETE FROM barang WHERE id = ?");
+            $del->bind_param("i", $id);
+            if (!$del->execute() || $del->affected_rows < 1) {
+                throw new Exception('gagal');
+            }
+            $del->close();
 
-        $aksi   = "HAPUS BARANG";
-        $detail = "Menghapus perangkat [" . $brg['kode_barang'] . "] " . $brg['nama_barang'] . " dari inventaris.";
-        $log = $conn->prepare("INSERT INTO riwayat_log (aksi, detail, pelapor, kelas) VALUES (?, ?, ?, ?)");
-        $log->bind_param("ssss", $aksi, $detail, $nama_lengkap, $kelas_user);
-        $log->execute();
-        $log->close();
+            $aksi   = "HAPUS BARANG";
+            $detail = "Menghapus perangkat [" . $brg['kode_barang'] . "] " . $brg['nama_barang'] . " dari inventaris.";
+            $log = $conn->prepare("INSERT INTO riwayat_log (aksi, detail, pelapor, kelas) VALUES (?, ?, ?, ?)");
+            $log->bind_param("ssss", $aksi, $detail, $nama_lengkap, $kelas_user);
+            $log->execute();
+            $log->close();
+        } catch (Throwable $e) {
+            $status = 'gagal_hapus';
+        }
     }
 }
 
 $conn->close();
-header("Location: index.php?status=sukses_hapus");
+header("Location: index.php?status=" . $status);
 exit;

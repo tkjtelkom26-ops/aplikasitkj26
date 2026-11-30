@@ -1,4 +1,5 @@
 <?php
+require_once 'auth.php';
 require_once 'koneksi.php';
 
 $sql = "SELECT * FROM barang ORDER BY id ASC";

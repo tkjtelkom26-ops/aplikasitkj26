@@ -1,5 +1,6 @@
 
 <?php
+require_once 'auth.php';
 require_once 'koneksi.php';
 
 // Hanya menerima permintaan POST

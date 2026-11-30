@@ -94,3 +94,63 @@ html body td .status.rusak{background:#fee2e2 !important;color:#b91c1c !importan
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&b.classList.contains('wms-open'))f()});
 })();
 </script>
+<style>
+/* gaya untuk halaman lama */
+html body .main > .container{background:transparent !important;border:0 !important;box-shadow:none !important;padding:0 !important;max-width:none !important;margin:0 !important}
+html body .laporan-header{background:linear-gradient(120deg,#10b981,#059669);border-radius:6px;padding:28px 32px;margin-bottom:22px}
+html body .laporan-header h1{color:#fff !important;margin:0 0 6px}
+html body .laporan-header p{color:#fff !important;margin:0}
+html body .laporan-card{border-radius:20px !important;padding:20px !important}
+html body .laporan-card p{color:#5b7a6c !important}
+html body .laporan-card h2{color:#064e3b !important;font-size:30px}
+html body .laporan-cetak{background:#fff !important;border-radius:999px !important;padding:12px 26px !important;box-shadow:none !important}
+html body .laporan-cetak,html body .laporan-cetak *{color:#064e3b !important}
+html body .laporan-status{background:#d1fae5 !important;color:#065f46 !important;font-weight:700}
+html body .laporan-status.rusak{background:#fee2e2 !important;color:#b91c1c !important}
+@media print{
+.wms-drawer,.wms-overlay,.wms-topbar,.wms-short,.wms-hero,.no-print{display:none !important}
+html body .laporan-header{background:none;padding:0}
+html body .laporan-header h1,html body .laporan-header p{color:#000 !important}
+}
+</style>
+<style>
+/* Manajemen Pengguna */
+html body .main .header{background:linear-gradient(120deg,#10b981,#059669);border-radius:6px;padding:28px 32px;margin-bottom:22px}
+html body .main .header h1,html body .main .header p,html body .main .header h2{color:#fff !important;margin:0 0 6px}
+html body .main .card{padding:24px 26px !important;margin-bottom:22px !important}
+html body .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;align-items:end}
+html body .btn-simpan{border-radius:999px !important;padding:12px 26px !important}
+html body .btn-hapus{background:#ef4444 !important;color:#fff !important;border:0 !important;border-radius:999px !important;padding:7px 16px !important;font-size:12px;font-weight:700;cursor:pointer}
+html body .table-wrap{overflow-x:auto}
+html body .badge-role{display:inline-block;padding:5px 14px;border-radius:999px;font-size:12px;font-weight:700;background:#d1fae5 !important;color:#065f46 !important}
+html body .badge-role.role-admin{background:#dbeafe !important;color:#1e40af !important}
+html body .pesan{padding:12px 16px;border-radius:12px;margin-bottom:18px;font-weight:600;font-size:14px;background:#d1fae5;color:#065f46;border:1px solid #a7f3d0}
+html body .pesan.error,html body .pesan.gagal,html body .pesan.danger{background:#fee2e2;color:#b91c1c;border-color:#fca5a5}
+</style>
+<style>
+html body .wms-short{grid-template-columns:repeat(2,1fr);max-width:460px;margin:24px auto 22px;gap:22px 10px}
+</style>
+<style>
+html body .wms-short{grid-template-columns:repeat(4,1fr);max-width:none;margin:24px 0 22px;gap:22px 10px}
+@media (max-width:720px){html body .wms-short i{width:46px;height:46px;font-size:20px}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var n=document.querySelector('.wms-short');if(!n){var h=document.querySelector('.laporan-header,.main .header,.page-header');if(!h)return;n=document.createElement('nav');n.className='wms-short';h.parentNode.insertBefore(n,h.nextSibling);}
+  var m=[['dashboard.php','▦','Dashboard'],['index.php','▤','Data Barang'],['barang_masuk.php','📥','Barang Masuk'],['barang_keluar.php','📤','Barang Keluar'],['barang_rusak.php','⚠️','Barang Rusak'],['stock_opname.php','📋','Stock Opname'],['riwayat.php','🧾','Riwayat'],['laporan.php','📊','Laporan']];
+  var p=location.pathname.split('/').pop()||'index.php';
+  n.innerHTML=m.map(function(x){return '<a href="'+x[0]+'"'+(x[0]===p?' class="on"':'')+'><i>'+x[1]+'</i>'+x[2]+'</a>'}).join('');
+});
+</script>
+<style>
+/* Tambah Barang & Edit Barang */
+html body > .container{max-width:720px !important;margin:10px auto 40px !important;padding:28px 30px !important;background:#fff !important;border:1px solid #d8e8df !important;border-radius:20px !important;box-shadow:0 10px 30px rgba(6,78,59,.06) !important}
+html body > .container h1,html body > .container h2{text-align:center;color:#064e3b !important;font-size:22px;margin:0 0 6px}
+html body > .container p{color:#5b7a6c !important}
+html body > .container label{display:block;font-weight:700;font-size:14px;margin:16px 0 8px;color:#064e3b !important}
+html body > .container input,html body > .container select,html body > .container textarea{width:100%;border:1.5px solid #cde0d5 !important;border-radius:12px !important;padding:12px 16px !important;font:inherit;font-size:14px;background:#f8fbf9 !important;color:#0f2922 !important}
+html body > .container input:focus,html body > .container select:focus,html body > .container textarea:focus{border-color:#10b981 !important;background:#fff !important;box-shadow:0 0 0 4px rgba(16,185,129,.15) !important;outline:0}
+html body > .container button,html body > .container input[type=submit]{display:block;width:100%;margin-top:24px;border:0 !important;border-radius:999px !important;padding:14px !important;font:inherit;font-weight:700;font-size:15px;color:#fff !important;cursor:pointer;background:linear-gradient(90deg,#10b981,#059669) !important;box-shadow:0 8px 18px rgba(16,185,129,.35) !important}
+html body > .container a{color:#059669 !important;font-weight:600}
+html body > .container .pesan{padding:12px 16px;border-radius:12px;margin:12px 0;background:#d1fae5;color:#065f46;border:1px solid #a7f3d0;font-weight:600}
+</style>

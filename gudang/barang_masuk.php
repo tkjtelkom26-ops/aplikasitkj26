@@ -1,4 +1,5 @@
 <?php
+require_once 'auth.php';
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 require_once 'koneksi.php';
 

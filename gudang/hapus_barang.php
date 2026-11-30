@@ -1,6 +1,7 @@
 
 <?php
 require_once 'auth.php';
+wajib_admin();
 require_once 'koneksi.php';
 
 // Hanya menerima permintaan POST

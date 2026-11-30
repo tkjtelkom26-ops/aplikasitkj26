@@ -1,5 +1,6 @@
 <?php
 require_once 'auth.php';
+wajib_admin();
 require_once 'admin.php';
 require_once 'koneksi.php';
 
